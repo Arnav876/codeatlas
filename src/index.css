@@ -1,0 +1,290 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+@import "./styles/tokens.css";
+
+@layer base {
+  html,
+  body {
+    font-family: var(--cm-font-body);
+    background-color: var(--cm-bg-void);
+    color: var(--cm-ink);
+    overflow-x: clip;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse at 80% -10%, rgba(49, 6, 71, 0.58), transparent 42%),
+      linear-gradient(145deg, #071047 0%, #080c37 58%, #130b36 100%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--cm-font-display);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--cm-font-mono);
+  }
+}
+
+/* Fall ’26 visual language: ink-blue canvas, restrained violet glow, crisp type. */
+.cm-app {
+  background: transparent !important;
+}
+
+.cm-topbar {
+  background: rgba(7, 16, 71, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.cm-brand {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  border-radius: 4px !important;
+}
+
+.cm-quick-nav button {
+  border-radius: 4px !important;
+}
+
+.cm-quick-nav button.cm-nav-active {
+  background: #051daa;
+  box-shadow: none !important;
+}
+
+.cm-card {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.cm-card:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+.cm-hero {
+  background:
+    radial-gradient(ellipse at 78% 0%, rgba(49, 6, 71, 0.72), transparent 43%),
+    linear-gradient(135deg, #071047 0%, #0a1453 58%, #160b3d 100%) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.cm-hero-title {
+  max-width: 970px;
+  font-size: var(--cm-text-hero) !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.045em !important;
+}
+
+.cm-hero-title span {
+  background-image: linear-gradient(105deg, #fff 4%, #d9d5ff 58%, #bba5ee 100%) !important;
+}
+
+.cm-hero button,
+.cm-hero a {
+  border-radius: 4px;
+}
+
+.cm-hero button:focus-visible,
+.cm-hero a:focus-visible,
+.cm-quick-nav button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .cm-hero-title {
+    font-size: clamp(2.5rem, 12vw, 4rem) !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(129, 140, 248, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(129, 140, 248, 0.5);
+}
+
+/* React Flow Dark Enterprise Overrides */
+.react-flow__controls {
+  background: rgba(16, 23, 46, 0.92) !important;
+  border: 1px solid rgba(129, 140, 248, 0.25) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(129, 140, 248, 0.14) !important;
+  color: #cbd5e1 !important;
+  fill: #cbd5e1 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(99, 102, 241, 0.2) !important;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.react-flow__minimap {
+  background: rgba(11, 16, 34, 0.92) !important;
+  border: 1px solid rgba(129, 140, 248, 0.22) !important;
+  border-radius: 10px !important;
+}
+
+.react-flow__attribution {
+  background: rgba(8, 12, 25, 0.65) !important;
+  color: #64748b !important;
+  opacity: 0.55;
+  font-size: 9px !important;
+  border-radius: 4px 0 0 0;
+}
+
+/* Iris Reveal Mask */
+.iris-reveal-layer {
+  --reveal-radius: 0px;
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent var(--reveal-radius),
+    #000 calc(var(--reveal-radius) + 2px)
+  );
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent var(--reveal-radius),
+    #000 calc(var(--reveal-radius) + 2px)
+  );
+}
+
+/* Animated edge pulse for workflows */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.edge-flow-animated {
+  animation: dashFlow 1.1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-flow-animated {
+    animation: none;
+  }
+}
+
+/* ---- Design-tool layer (original code; see docs/DESIGN-TOOLS.md) ---- */
+
+/* Grainrad-style grain: static SVG turbulence, felt not seen. */
+.cm-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Halftone dot wash for hero corners. */
+.cm-halftone {
+  background-image: radial-gradient(rgba(148, 163, 255, 0.22) 1px, transparent 1.4px);
+  background-size: 12px 12px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 68%);
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 68%);
+}
+
+/* Spotlight cards: radial highlight follows the cursor. */
+.cm-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+  background: radial-gradient(
+    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(103, 232, 249, 0.14),
+    transparent 65%
+  );
+}
+.cm-spotlight:hover::before {
+  opacity: 1;
+}
+
+/* Marquee ticker. */
+@keyframes cm-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.cm-marquee-track {
+  animation: cm-marquee 36s linear infinite;
+}
+.cm-marquee:hover .cm-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Native CSS scroll-driven reading progress (progressive enhancement). */
+.cm-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 70;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #6366f1, #22d3ee, #ff5a3d);
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .cm-scroll-progress {
+    animation: cm-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes cm-progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Global press feedback + focus visibility (apple-design). */
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+button:active {
+  transition-duration: 100ms;
+}
+:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-marquee-track {
+    animation: none;
+  }
+  .cm-scroll-progress {
+    display: none;
+  }
+}
