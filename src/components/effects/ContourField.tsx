@@ -36,12 +36,12 @@ export function ContourField({ className = '' }: { className?: string }) {
           <path
             key={i}
             d={d}
-            stroke={i % 3 === 2 ? 'rgba(103,232,249,0.16)' : 'rgba(148,163,255,0.13)'}
+            stroke={i % 3 === 2 ? 'rgba(154, 228, 201, 0.16)' : 'rgba(234, 216, 195, 0.13)'}
             strokeWidth="1"
           />
         );
       })}
-      <circle cx="300" cy="300" r="3.5" fill="rgba(255,138,112,0.7)" />
+      <circle cx="300" cy="300" r="3.5" fill="rgba(99, 230, 190, 0.75)" />
     </svg>
   );
 }

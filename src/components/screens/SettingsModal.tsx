@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { X, Cpu, ShieldAlert, CheckCircle2 } from 'lucide-react';
 import { LANGUAGE_ADAPTERS } from '../../engine/analyzer';
 import type { CodeGraph } from '../../engine/types';
@@ -9,28 +10,47 @@ interface SettingsModalProps {
 }
 
 export function SettingsModal({ open, onClose, graph }: SettingsModalProps) {
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-2xl rounded-2xl border border-indigo-400/25 bg-[#0e152b] shadow-2xl overflow-hidden">
-        <div className="flex items-center justify-between border-b border-indigo-400/15 px-6 py-4">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settings-modal-title"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="cm-modal-panel w-full max-w-2xl rounded-2xl border overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[var(--cm-rim-light)] px-6 py-4">
           <div className="flex items-center gap-2.5">
-            <Cpu className="h-5 w-5 text-cyan-400" />
-            <h2 className="font-display text-lg font-bold text-white">
+            <Cpu className="h-5 w-5 text-[var(--cm-accent-champagne)]" />
+            <h2 id="settings-modal-title" className="font-display text-lg font-bold text-[var(--cm-ink)]">
               Language Adapters &amp; Analysis Architecture
             </h2>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
+            aria-label="Close settings"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-[var(--cm-ink-muted)] hover:bg-white/10 hover:text-[var(--cm-ink)] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="max-h-[75vh] overflow-y-auto p-6 space-y-5 text-xs">
-          <div className="rounded-xl border border-indigo-400/20 bg-[#131c38] p-4 space-y-1.5">
+          <div className="rounded-xl border border-indigo-400/20 bg-[#29231c] p-4 space-y-1.5">
             <div className="font-semibold text-indigo-200">
               Shared Intermediate Code Model
             </div>
@@ -50,7 +70,7 @@ export function SettingsModal({ open, onClose, graph }: SettingsModalProps) {
             {LANGUAGE_ADAPTERS.map((ad) => (
               <div
                 key={ad.id}
-                className="flex items-start justify-between gap-4 rounded-xl border border-indigo-400/15 bg-[#0b1022] p-3.5"
+                className="flex items-start justify-between gap-4 rounded-xl border border-indigo-400/15 bg-[#12100e] p-3.5"
               >
                 <div>
                   <div className="flex items-center gap-2">
@@ -68,8 +88,8 @@ export function SettingsModal({ open, onClose, graph }: SettingsModalProps) {
             ))}
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#ff5a3d]/30 bg-[#ff5a3d]/10 p-3.5 text-[#ffb0a1]">
-            <ShieldAlert className="h-4 w-4 shrink-0 text-[#ff5a3d] mt-0.5" />
+          <div className="flex items-start gap-2.5 rounded-xl border border-[#da7e62]/30 bg-[#da7e62]/10 p-3.5 text-[#e0927b]">
+            <ShieldAlert className="h-4 w-4 shrink-0 text-[#da7e62] mt-0.5" />
             <div>
               <div className="font-semibold">Honest Static Analysis Boundaries</div>
               <p className="mt-0.5 text-slate-300 leading-relaxed">

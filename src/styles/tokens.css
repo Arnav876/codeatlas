@@ -1,36 +1,81 @@
 :root {
-  /* Fall ’26 inspired deep blue/purple surfaces and soft white borders */
-  --cm-bg-void: #071047;
-  --cm-bg-canvas: #0b164f;
-  --cm-bg-panel: #101b58;
-  --cm-bg-elevated: #17245f;
-  --cm-bg-card: #1b2864;
-  --cm-border: rgba(255, 255, 255, 0.1);
-  --cm-border-strong: rgba(255, 255, 255, 0.2);
+  /* =========================================================================
+     CodeAtlas Design System — Cream Studio & Spatial Glass (light, 11 Dec 2026) (Single Source)
+     ========================================================================= */
 
-  /* Typography & Ink */
-  --cm-ink: rgba(255, 255, 255, 0.9);
-  --cm-ink-muted: rgba(255, 255, 255, 0.65);
-  --cm-ink-subtle: rgba(255, 255, 255, 0.45);
-  --cm-paper: #f6f4ef;
-  --cm-paper-ink: #111625;
+  /* Canonical Surfaces */
+  --cm-surface-void: #f7f1e6;
+  --cm-surface-obsidian: #f3ead9;
+  --cm-surface-carbon: #efe4d0;
+  --cm-surface-titanium: #fffaf0;
 
-  /* Semantic Accents */
-  --cm-indigo: #051daa;
-  --cm-indigo-bright: #536cf1;
-  --cm-cyan: #22d3ee;
-  --cm-emerald: #10b981;
-  --cm-amber: #f59e0b;
-  --cm-coral: #ff5a3d;
-  --cm-violet: #a855f7;
+  /* Spatial Glass & Rim Light */
+  --cm-glass-fill: rgba(255, 255, 255, 0.55);
+  --cm-glass-fill-strong: rgba(255, 255, 255, 0.8);
+  --cm-dock-fill: rgba(250, 244, 232, 0.85);
+  --cm-rim-light: rgba(122, 90, 55, 0.18);
+  --cm-rim-light-strong: rgba(122, 90, 55, 0.34);
+
+  /* Elevation & Atmospheric Lighting */
+  --cm-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --cm-glass-shadow: 0 20px 48px rgba(122, 90, 55, 0.16), 0 0 0 1px rgba(122, 90, 55, 0.06);
+  --cm-dock-shadow: 0 18px 46px rgba(122, 90, 55, 0.18), 0 0 0 1px rgba(122, 90, 55, 0.05);
+  --cm-amber-glow: 0 8px 32px rgba(212, 163, 115, 0.18);
+  --cm-mint-glow: 0 0 22px rgba(99, 230, 190, 0.26);
 
   /* Typography */
-  --cm-font-display: 'PP Neue Montreal', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
-  --cm-font-body: 'PP Neue Montreal', 'Noto Sans JP', ui-sans-serif, system-ui, sans-serif;
-  --cm-font-mono: 'Sohne Mono', 'Noto Sans JP', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --cm-font-display: 'Clash Display', 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cm-font-body: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --cm-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Fluid Display Scale */
-  --cm-text-hero: clamp(2.65rem, 7vw, 5.1rem);
+  /* Fluid Type Scale */
+  --cm-text-hero: clamp(2.65rem, 6.2vw, 4.9rem);
   --cm-text-h1: clamp(1.5rem, 2.5vw, 2.25rem);
   --cm-text-h2: clamp(1.15rem, 1.6vw, 1.5rem);
+
+  /* Ink Hierarchy */
+  --cm-ink: #2b2118;
+  --cm-ink-muted: rgba(70, 54, 38, 0.78);
+  --cm-ink-subtle: rgba(70, 54, 38, 0.58);
+  --cm-paper: #fffaf0;
+  --cm-paper-ink: #2b2118;
+
+  /* Restrained Accents */
+  --cm-accent-champagne: #e6c3a5;
+  --cm-accent-amber: #d4a373;
+  --cm-accent-mint: #63e6be;
+  --cm-accent-terracotta: #e07a5f;
+
+  /* Canonical Architectural Layer Semantics */
+  --cm-layer-presentation: #b98d5f;
+  --cm-layer-business: #c07f3e;
+  --cm-layer-data: #1f9d74;
+  --cm-layer-external: #b4654f;
+
+  /* Layout Metrics (dynamically refined by NavigationShell ResizeObserver) */
+  --cm-dock-offset: 76px;
+
+  /* Backward-compatible aliases mapped to canonical tokens */
+  --cm-bg-void: var(--cm-surface-void);
+  --cm-bg-canvas: var(--cm-surface-obsidian);
+  --cm-bg-panel: var(--cm-surface-carbon);
+  --cm-bg-elevated: var(--cm-surface-titanium);
+  --cm-bg-card: var(--cm-surface-titanium);
+  --cm-border: var(--cm-rim-light);
+  --cm-border-strong: var(--cm-rim-light-strong);
+  --cm-glass: var(--cm-glass-fill);
+  --cm-glass-strong: var(--cm-glass-fill-strong);
+  --cm-glass-border: var(--cm-rim-light);
+  --cm-beige: var(--cm-accent-champagne);
+  --cm-beige-deep: #a67c52;
+  --cm-amber: var(--cm-accent-amber);
+  --cm-mint: var(--cm-accent-mint);
+  --cm-terracotta: var(--cm-accent-terracotta);
+  --cm-clay: var(--cm-layer-external);
+  --cm-indigo: var(--cm-accent-amber);
+  --cm-indigo-bright: var(--cm-accent-champagne);
+  --cm-cyan: var(--cm-layer-presentation);
+  --cm-emerald: var(--cm-layer-data);
+  --cm-coral: var(--cm-accent-terracotta);
+  --cm-violet: var(--cm-layer-external);
 }

@@ -7,7 +7,7 @@ import { prefersReducedMotion } from '../../motion/lenis';
  * colour-coded layer columns. Click to replay. Reduced motion shows the
  * mapped state immediately. DPR capped, pauses off-screen.
  */
-const LAYER_COLORS = ['#67e8f9', '#a5b4fc', '#6ee7b7', '#fcd34d'];
+const LAYER_COLORS = ['#e8c39a', '#d99a5b', '#63e6be', '#c98a7a'];
 const LAYER_LABELS = ['Presentation', 'Business', 'Data', 'External'];
 
 export function TangleToMap({ className = '' }: { className?: string }) {
@@ -82,7 +82,7 @@ export function TangleToMap({ className = '' }: { className?: string }) {
           ctx.font = '600 10px ui-monospace, monospace';
           ctx.textAlign = 'center';
           ctx.fillText(label.toUpperCase(), x, height * 0.1);
-          ctx.strokeStyle = 'rgba(148,163,255,0.12)';
+          ctx.strokeStyle = 'rgba(234, 216, 195, 0.12)';
           ctx.beginPath();
           ctx.moveTo(x, height * 0.14);
           ctx.lineTo(x, height * 0.88);
@@ -94,7 +94,7 @@ export function TangleToMap({ className = '' }: { className?: string }) {
       for (const [a, b] of edges) {
         const pa = pos(nodes[a], progress);
         const pb = pos(nodes[b], progress);
-        ctx.strokeStyle = `rgba(129,140,248,${0.1 + progress * 0.16})`;
+        ctx.strokeStyle = `rgba(234, 216, 194, ${0.1 + progress * 0.16})`;
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
         const midX = (pa.x + pb.x) / 2;

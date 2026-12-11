@@ -2,19 +2,92 @@
 @import "@xyflow/react/dist/style.css";
 @import "./styles/tokens.css";
 
+/* Cream Studio & Spatial Glass (light, 11 Dec 2026) — Tailwind v4 palette & explicit tokens.
+   Legacy utility scales (slate/indigo/cyan/emerald/amber/violet/rose) stay
+   aligned to canonical tokens so existing Phase 1 screens render cohesively
+   while explicit cm-* tokens replace aliasing in Phase 2+. */
+@theme {
+  --color-cm-void: #f7f1e6;
+  --color-cm-obsidian: #f3ead9;
+  --color-cm-carbon: #efe4d0;
+  --color-cm-titanium: #fffaf0;
+  --color-cm-champagne: #e6c3a5;
+  --color-cm-amber: #d4a373;
+  --color-cm-mint: #63e6be;
+  --color-cm-terracotta: #e07a5f;
+  --color-cm-layer-presentation: #b98d5f;
+  --color-cm-layer-business: #c07f3e;
+  --color-cm-layer-data: #1f9d74;
+  --color-cm-layer-external: #b4654f;
+
+  --color-slate-50: #f5f2ec;
+  --color-slate-100: #ede7dc;
+  --color-slate-200: #dcd4c6;
+  --color-slate-300: #8a7a63;
+  --color-slate-400: #6f5f4a;
+  --color-slate-500: #5c4d3a;
+  --color-slate-600: #463a2c;
+  --color-slate-700: #e8dcc6;
+  --color-slate-800: #f1e6d2;
+  --color-slate-900: #f7f1e6;
+  --color-slate-950: #fbf6ec;
+
+  --color-indigo-50: #fbf4eb;
+  --color-indigo-100: #f5e6d4;
+  --color-indigo-200: #edd4b8;
+  --color-indigo-300: #e6c3a5;
+  --color-indigo-400: #d9ae84;
+  --color-indigo-500: #d4a373;
+  --color-indigo-600: #b08256;
+  --color-indigo-700: #7c5837;
+
+  --color-cyan-50: #faf6ef;
+  --color-cyan-100: #f4ece0;
+  --color-cyan-200: #ede4d8;
+  --color-cyan-300: #e2cfb8;
+  --color-cyan-400: #cfb391;
+  --color-cyan-500: #b6946f;
+  --color-cyan-600: #947454;
+
+  --color-emerald-100: #d8f5e7;
+  --color-emerald-200: #a7ecc9;
+  --color-emerald-300: #63e6be;
+  --color-emerald-400: #4fd1a5;
+  --color-emerald-500: #36b58b;
+  --color-emerald-600: #248c6a;
+
+  --color-amber-100: #f7e8d5;
+  --color-amber-200: #efd0a8;
+  --color-amber-300: #e6bd88;
+  --color-amber-400: #d9a066;
+  --color-amber-500: #be8249;
+
+  --color-violet-100: #f2e1db;
+  --color-violet-200: #e3c2b6;
+  --color-violet-300: #d3a393;
+  --color-violet-400: #c48474;
+  --color-violet-500: #a6695a;
+
+  --color-rose-300: #eba08a;
+  --color-rose-400: #e07a5f;
+  --color-rose-500: #c75f44;
+}
+
 @layer base {
   html,
   body {
     font-family: var(--cm-font-body);
-    background-color: var(--cm-bg-void);
+    background-color: var(--cm-surface-void);
     color: var(--cm-ink);
     overflow-x: clip;
   }
 
   body {
     background-image:
-      radial-gradient(ellipse at 80% -10%, rgba(49, 6, 71, 0.58), transparent 42%),
-      linear-gradient(145deg, #071047 0%, #080c37 58%, #130b36 100%);
+      radial-gradient(ellipse 85% 50% at 80% -10%, rgba(212, 163, 115, 0.11), transparent 58%),
+      radial-gradient(ellipse 55% 40% at 10% 108%, rgba(230, 195, 165, 0.06), transparent 56%),
+      radial-gradient(ellipse 30% 24% at 92% 90%, rgba(99, 230, 190, 0.035), transparent 60%),
+      linear-gradient(165deg, #fdf9f1 0%, var(--cm-surface-void) 54%, #f3ead9 100%);
     background-attachment: fixed;
   }
 
@@ -23,6 +96,7 @@
   h3,
   .font-display {
     font-family: var(--cm-font-display);
+    letter-spacing: -0.02em;
   }
 
   code,
@@ -30,189 +104,287 @@
   .font-mono {
     font-family: var(--cm-font-mono);
   }
-}
 
-/* Fall ’26 visual language: ink-blue canvas, restrained violet glow, crisp type. */
-.cm-app {
-  background: transparent !important;
-}
-
-.cm-topbar {
-  background: rgba(7, 16, 71, 0.88) !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-}
-
-.cm-brand {
-  background: rgba(255, 255, 255, 0.06) !important;
-  border-color: rgba(255, 255, 255, 0.14) !important;
-  border-radius: 4px !important;
-}
-
-.cm-quick-nav button {
-  border-radius: 4px !important;
-}
-
-.cm-quick-nav button.cm-nav-active {
-  background: #051daa;
-  box-shadow: none !important;
-}
-
-.cm-card {
-  background-color: rgba(255, 255, 255, 0.07) !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-}
-
-.cm-card:hover {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  border-color: rgba(255, 255, 255, 0.24) !important;
-}
-
-.cm-hero {
-  background:
-    radial-gradient(ellipse at 78% 0%, rgba(49, 6, 71, 0.72), transparent 43%),
-    linear-gradient(135deg, #071047 0%, #0a1453 58%, #160b3d 100%) !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-}
-
-.cm-hero-title {
-  max-width: 970px;
-  font-size: var(--cm-text-hero) !important;
-  font-weight: 500 !important;
-  line-height: 1 !important;
-  letter-spacing: -0.045em !important;
-}
-
-.cm-hero-title span {
-  background-image: linear-gradient(105deg, #fff 4%, #d9d5ff 58%, #bba5ee 100%) !important;
-}
-
-.cm-hero button,
-.cm-hero a {
-  border-radius: 4px;
-}
-
-.cm-hero button:focus-visible,
-.cm-hero a:focus-visible,
-.cm-quick-nav button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
-}
-
-@media (max-width: 640px) {
-  .cm-hero-title {
-    font-size: clamp(2.5rem, 12vw, 4rem) !important;
+  ::selection {
+    background: rgba(212, 163, 115, 0.4);
+    color: #2b2118;
   }
 }
 
-/* Custom subtle scrollbars */
-::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+/* ---- Obsidian Studio & Spatial Glass system ---- */
+.cm-app {
+  background: transparent;
 }
 
-::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.45);
+/* Floating Cream Glass Top Dock */
+.cm-dock {
+  background: var(--cm-dock-fill);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-color: var(--cm-rim-light);
+  box-shadow: var(--cm-dock-shadow), var(--cm-glass-highlight);
 }
 
+.cm-dock-brand {
+  background: var(--cm-glass-fill);
+  border-color: var(--cm-rim-light);
+  box-shadow: var(--cm-glass-highlight);
+}
+.cm-dock-brand:hover {
+  background: var(--cm-glass-fill-strong);
+  border-color: var(--cm-rim-light-strong);
+}
+
+.cm-dock-active-pill {
+  background: linear-gradient(155deg, #f2dfc8, var(--cm-accent-champagne) 58%, var(--cm-accent-amber));
+  box-shadow: var(--cm-amber-glow), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Workbench sidebars: crisp Carbon surface, no expensive full-height scroll blur */
+.cm-app aside {
+  background-color: var(--cm-surface-carbon);
+  border-color: var(--cm-rim-light);
+}
+
+/* Spatial glass cards */
+.cm-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(255, 250, 240, 0.45));
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  border-color: var(--cm-rim-light);
+  box-shadow: var(--cm-glass-shadow), var(--cm-glass-highlight);
+}
+.cm-card:hover {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92), rgba(255, 250, 240, 0.62));
+  border-color: var(--cm-rim-light-strong);
+  box-shadow: var(--cm-glass-shadow), var(--cm-amber-glow), var(--cm-glass-highlight);
+}
+
+/* Modal glass panel */
+.cm-modal-panel {
+  background: linear-gradient(165deg, rgba(255, 251, 243, 0.97), rgba(247, 241, 230, 0.98));
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
+  border-color: var(--cm-rim-light);
+  box-shadow: 0 32px 80px rgba(122, 90, 55, 0.28), var(--cm-amber-glow), var(--cm-glass-highlight);
+}
+
+/* Scoped primary action & input contrast safeguards for legacy screen classes */
+.cm-app .bg-indigo-500 {
+  background: linear-gradient(160deg, #f0d7b8, var(--cm-accent-champagne) 58%, var(--cm-accent-amber));
+  color: #2b2118;
+  box-shadow: var(--cm-amber-glow), var(--cm-glass-highlight);
+}
+.cm-app .bg-indigo-500:hover,
+.cm-app .hover\:bg-indigo-400:hover {
+  background: linear-gradient(160deg, #f7e8d5, #eed4b8 58%, var(--cm-accent-champagne));
+  color: #2b2118;
+}
+
+.cm-app .bg-cyan-600 {
+  background: linear-gradient(160deg, #a7ecc9, var(--cm-accent-mint) 60%, var(--cm-layer-data));
+  color: #07140f;
+  box-shadow: var(--cm-mint-glow), var(--cm-glass-highlight);
+}
+.cm-app .bg-cyan-600:hover {
+  background: linear-gradient(160deg, #c2f3dc, #7ee2b8 60%, var(--cm-accent-mint));
+  color: #07140f;
+}
+
+.cm-app :where(input, select, textarea) {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-color: var(--cm-rim-light);
+  color: var(--cm-ink);
+  box-shadow: inset 0 1px 3px rgba(122, 90, 55, 0.12), var(--cm-glass-highlight);
+}
+.cm-app :where(input, select, textarea):focus {
+  border-color: rgba(230, 195, 165, 0.55);
+  outline: 2px solid rgba(230, 195, 165, 0.28);
+  outline-offset: 1px;
+}
+.cm-app :where(input, textarea)::placeholder {
+  color: var(--cm-ink-subtle);
+}
+
+/* Light-theme contrast pass (11 Dec 2026): legacy dark surfaces -> cream glass,
+   legacy light text -> ink. Fixes invisible text after cream theme flip. */
+.cm-app .bg-\[\#0b0907\],
+.cm-app .bg-\[\#0c0b0a\],
+.cm-app .bg-\[\#0f0d0a\],
+.cm-app .bg-\[\#110e0b\],
+.cm-app .bg-\[\#120f0c\],
+.cm-app .bg-\[\#12100e\],
+.cm-app .bg-\[\#12100e\]\/80,
+.cm-app .bg-\[\#14110e\],
+.cm-app .bg-\[\#14110e\]\/90,
+.cm-app .bg-\[\#17130f\],
+.cm-app .bg-\[\#171410\],
+.cm-app .bg-\[\#171410\]\/85,
+.cm-app .bg-\[\#181410\]\/90,
+.cm-app .bg-\[\#1a1511\],
+.cm-app .bg-\[\#1a1511\]\/70,
+.cm-app .bg-\[\#1c1712\],
+.cm-app .bg-\[\#1c1712\]\/95,
+.cm-app .bg-\[\#1e1914\],
+.cm-app .bg-\[\#1e1914\]\/95,
+.cm-app .bg-\[\#231c17\]\/95,
+.cm-app .bg-\[\#241814\],
+.cm-app .bg-\[\#271915\]\/95,
+.cm-app .bg-\[\#29231c\],
+.cm-app .bg-\[\#2b231c\]\/95,
+.cm-app .bg-\[\#2d261e\] {
+  background-color: rgba(255, 250, 240, 0.88);
+}
+.cm-app .bg-black\/25 { background-color: rgba(255, 250, 240, 0.88); }
+.cm-app .hover\:bg-black\/40:hover { background-color: rgba(230, 195, 165, 0.35); }
+.cm-app .bg-white\/5 { background-color: rgba(255, 255, 255, 0.55); }
+.cm-app .hover\:bg-white\/5:hover, .cm-app .hover\:bg-white\/10:hover { background-color: rgba(230, 195, 165, 0.3); }
+.cm-app .text-white, .cm-app .text-slate-50, .cm-app .text-slate-100, .cm-app .text-slate-200 { color: #2b2118; }
+.cm-app .hover\:text-white:hover { color: #2b2118; }
+.cm-app .text-slate-300 { color: #463a2c; }
+.cm-app .text-indigo-100, .cm-app .text-indigo-200, .cm-app .text-indigo-300 { color: #7c5837; }
+.cm-app .text-cyan-100, .cm-app .text-cyan-200, .cm-app .text-cyan-300 { color: #6f4f2a; }
+.cm-app .text-emerald-100, .cm-app .text-emerald-200, .cm-app .text-emerald-300 { color: #0e7a5c; }
+.cm-app .text-amber-200, .cm-app .text-amber-300 { color: #8a5a24; }
+.cm-app .text-violet-200, .cm-app .text-violet-300 { color: #8a4b3a; }
+.cm-app .text-rose-300 { color: #a83e24; }
+.cm-app .text-\[\#e0927b\], .cm-app .text-\[\#da7e62\] { color: #a83e24; }
+.cm-app .text-\[\#63e6be\] { color: #0e7a5c; }
+.cm-app .text-\[\#d99a5b\], .cm-app .text-\[\#a67c52\] { color: #7c5837; }
+.cm-app .text-\[\#d8c6ab\] { color: #6f5f4a; }
+.cm-app .accent-indigo-500 { accent-color: #a67c52; }
+
+
+/* Hero */
+.cm-hero {
+  background:
+    radial-gradient(ellipse 70% 90% at 82% -10%, rgba(212, 163, 115, 0.14), transparent 55%),
+    radial-gradient(ellipse 40% 50% at 12% 110%, rgba(99, 230, 190, 0.04), transparent 60%),
+    linear-gradient(155deg, #fdf9f1 0%, var(--cm-surface-void) 58%, #f3ead9 100%);
+  border-color: var(--cm-rim-light);
+}
+.cm-hero-title {
+  max-width: 970px;
+  font-size: var(--cm-text-hero);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+.cm-hero-title span {
+  background-image: linear-gradient(100deg, #2b2118 4%, #7c5837 44%, var(--cm-accent-amber) 82%, #1f9d74 118%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.cm-hero button,
+.cm-hero a {
+  border-radius: 999px;
+}
+.cm-hero button:focus-visible,
+.cm-hero a:focus-visible,
+.cm-dock button:focus-visible {
+  outline: 2px solid #a67c52;
+  outline-offset: 2px;
+}
+
+/* Hide the page scrollbar while the scroll hero is mounted */
+html:has(.cm-hero-scroll) {
+  scrollbar-width: none;
+}
+html:has(.cm-hero-scroll)::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 640px) {
+  .cm-hero-title {
+    font-size: clamp(2.4rem, 11vw, 3.8rem);
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: rgba(239, 228, 208, 0.8); }
 ::-webkit-scrollbar-thumb {
-  background: rgba(129, 140, 248, 0.28);
+  background: rgba(166, 124, 82, 0.35);
   border-radius: 9999px;
 }
+::-webkit-scrollbar-thumb:hover { background: rgba(166, 124, 82, 0.55); }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(129, 140, 248, 0.5);
-}
-
-/* React Flow Dark Enterprise Overrides */
+/* React Flow glass overrides */
+/* xyflow pane defaults to near-black under dark OS colour scheme; the
+   evidence map / graph canvases must stay cream in the light theme. */
+.react-flow { background: #f3ead9; }
+.react-flow__pane { background: #f3ead9; }
 .react-flow__controls {
-  background: rgba(16, 23, 46, 0.92) !important;
-  border: 1px solid rgba(129, 140, 248, 0.25) !important;
-  border-radius: 10px !important;
+  background: rgba(255, 251, 243, 0.92);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid var(--cm-rim-light);
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: var(--cm-glass-shadow), var(--cm-glass-highlight);
 }
-
 .react-flow__controls-button {
-  background: transparent !important;
-  border-bottom: 1px solid rgba(129, 140, 248, 0.14) !important;
-  color: #cbd5e1 !important;
-  fill: #cbd5e1 !important;
+  background: transparent;
+  border-bottom: 1px solid rgba(122, 90, 55, 0.14);
+  color: var(--cm-ink);
+  fill: var(--cm-ink);
 }
-
 .react-flow__controls-button:hover {
-  background: rgba(99, 102, 241, 0.2) !important;
-  color: #ffffff !important;
-  fill: #ffffff !important;
+  background: rgba(212, 163, 115, 0.18);
+  color: #2b2118;
+  fill: #2b2118;
 }
-
 .react-flow__minimap {
-  background: rgba(11, 16, 34, 0.92) !important;
-  border: 1px solid rgba(129, 140, 248, 0.22) !important;
-  border-radius: 10px !important;
+  background: rgba(255, 251, 243, 0.92);
+  border: 1px solid var(--cm-rim-light);
+  border-radius: 14px;
+  box-shadow: var(--cm-glass-shadow);
 }
-
 .react-flow__attribution {
-  background: rgba(8, 12, 25, 0.65) !important;
-  color: #64748b !important;
-  opacity: 0.55;
-  font-size: 9px !important;
-  border-radius: 4px 0 0 0;
+  background: rgba(247, 241, 230, 0.85);
+  color: var(--cm-ink-subtle);
+  opacity: 0.6;
+  font-size: 9px;
+  border-radius: 6px 0 0 0;
 }
+.react-flow__background { background: transparent; }
 
 /* Iris Reveal Mask */
 .iris-reveal-layer {
   --reveal-radius: 0px;
-  -webkit-mask-image: radial-gradient(
-    circle at 50% 50%,
-    transparent var(--reveal-radius),
-    #000 calc(var(--reveal-radius) + 2px)
-  );
-  mask-image: radial-gradient(
-    circle at 50% 50%,
-    transparent var(--reveal-radius),
-    #000 calc(var(--reveal-radius) + 2px)
-  );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--reveal-radius), #000 calc(var(--reveal-radius) + 2px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--reveal-radius), #000 calc(var(--reveal-radius) + 2px));
 }
 
-/* Animated edge pulse for workflows */
-@keyframes dashFlow {
-  to {
-    stroke-dashoffset: -24;
-  }
-}
+@keyframes dashFlow { to { stroke-dashoffset: -24; } }
+.edge-flow-animated { animation: dashFlow 1.1s linear infinite; }
 
-.edge-flow-animated {
-  animation: dashFlow 1.1s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .edge-flow-animated {
-    animation: none;
-  }
-}
-
-/* ---- Design-tool layer (original code; see docs/DESIGN-TOOLS.md) ---- */
-
-/* Grainrad-style grain: static SVG turbulence, felt not seen. */
+/* Grain: static, felt not seen */
 .cm-grain {
   position: fixed;
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.05;
+  opacity: 0.04;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Halftone dot wash for hero corners. */
 .cm-halftone {
-  background-image: radial-gradient(rgba(148, 163, 255, 0.22) 1px, transparent 1.4px);
+  background-image: radial-gradient(rgba(230, 195, 165, 0.18) 1px, transparent 1.4px);
   background-size: 12px 12px;
   -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 68%);
   mask-image: radial-gradient(ellipse at center, #000 0%, transparent 68%);
 }
 
-/* Spotlight cards: radial highlight follows the cursor. */
+/* Spotlight: warm champagne cursor glow */
 .cm-spotlight::before {
   content: '';
   position: absolute;
@@ -220,71 +392,167 @@
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s ease-out;
-  background: radial-gradient(
-    320px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(103, 232, 249, 0.14),
-    transparent 65%
-  );
+  background: radial-gradient(320px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(230, 195, 165, 0.12), transparent 65%);
 }
-.cm-spotlight:hover::before {
-  opacity: 1;
-}
+.cm-spotlight:hover::before { opacity: 1; }
 
-/* Marquee ticker. */
-@keyframes cm-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.cm-marquee-track {
-  animation: cm-marquee 36s linear infinite;
-}
-.cm-marquee:hover .cm-marquee-track {
-  animation-play-state: paused;
-}
+@keyframes cm-marquee { to { transform: translateX(-50%); } }
+.cm-marquee-track { animation: cm-marquee 36s linear infinite; }
+.cm-marquee:hover .cm-marquee-track { animation-play-state: paused; }
 
-/* Native CSS scroll-driven reading progress (progressive enhancement). */
+/* Scroll progress: amber -> champagne -> mint */
 .cm-scroll-progress {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0; left: 0; right: 0;
   height: 2px;
   z-index: 70;
   transform-origin: left;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #6366f1, #22d3ee, #ff5a3d);
+  background: linear-gradient(90deg, var(--cm-accent-amber), var(--cm-accent-champagne), var(--cm-accent-mint));
   pointer-events: none;
 }
 @supports (animation-timeline: scroll()) {
-  .cm-scroll-progress {
-    animation: cm-progress linear both;
-    animation-timeline: scroll(root block);
-  }
-  @keyframes cm-progress {
-    to {
-      transform: scaleX(1);
-    }
-  }
+  .cm-scroll-progress { animation: cm-progress linear both; animation-timeline: scroll(root block); }
+  @keyframes cm-progress { to { transform: scaleX(1); } }
 }
 
-/* Global press feedback + focus visibility (apple-design). */
-button {
-  -webkit-tap-highlight-color: transparent;
-}
-button:active {
-  transition-duration: 100ms;
-}
+button { -webkit-tap-highlight-color: transparent; }
+button:active { transition-duration: 100ms; }
 :focus-visible {
-  outline: 2px solid #67e8f9;
+  outline: 2px solid var(--cm-accent-mint);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cm-marquee-track {
-    animation: none;
-  }
-  .cm-scroll-progress {
-    display: none;
-  }
+  .cm-marquee-track { animation: none; }
+  .cm-scroll-progress { display: none; }
+  .edge-flow-animated { animation: none; }
+  .cm-spotlight::before { transition: none; }
+}
+
+/* ---- Glass Icons (original mechanism, React Bits-inspired) ----
+   Tilted champagne/amber plate behind a frosted tile; mint = AI/active only. */
+.cm-glass-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.cm-glass-icons__btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 6px 2px 22px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cm-glass-icons__btn:focus-visible {
+  outline: 2px solid var(--cm-accent-mint);
+  outline-offset: 3px;
+  border-radius: 18px;
+}
+.cm-glass-icon {
+  position: relative;
+  display: block;
+  width: var(--cm-gi-size, 44px);
+  height: var(--cm-gi-size, 44px);
+  flex: none;
+}
+.cm-glass-icon__plate {
+  position: absolute;
+  inset: 0;
+  border-radius: 26%;
+  background: var(--cm-gi-plate);
+  transform: rotate(14deg) translate(9%, -7%);
+  transform-origin: bottom right;
+  opacity: 0.92;
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.65);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+.cm-glass-icon__glass {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 26%;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.75), rgba(230, 195, 165, 0.25) 55%, rgba(212, 163, 115, 0.3));
+  -webkit-backdrop-filter: blur(10px) saturate(1.45);
+  backdrop-filter: blur(10px) saturate(1.45);
+  border: 1px solid rgba(122, 90, 55, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 238, 0.34),
+    inset 0 -10px 18px rgba(122, 90, 55, 0.18),
+    0 16px 30px -14px rgba(122, 90, 55, 0.45);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cm-glass-icon__shine {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 70% at 22% 0%, rgba(255, 248, 238, 0.34), transparent 55%);
+  pointer-events: none;
+}
+.cm-glass-icon__glyph {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44%;
+  height: 44%;
+  color: var(--cm-ink);
+  filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.6));
+}
+.cm-glass-icon__glyph svg { width: 100%; height: 100%; }
+.cm-glass-icon--active .cm-glass-icon__glass {
+  border-color: rgba(99, 230, 190, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 238, 0.38),
+    inset 0 -10px 18px rgba(122, 90, 55, 0.16),
+    0 0 0 1px rgba(99, 230, 190, 0.35),
+    0 16px 34px -12px rgba(99, 230, 190, 0.35);
+}
+.cm-glass-icons__btn:hover .cm-glass-icon__plate,
+.cm-glass-icons__btn:focus-visible .cm-glass-icon__plate,
+button:hover > .cm-glass-icon .cm-glass-icon__plate,
+.group:hover .cm-glass-icon__plate {
+  transform: rotate(20deg) translate(14%, -11%);
+  opacity: 1;
+}
+.cm-glass-icons__btn:hover .cm-glass-icon__glass,
+.cm-glass-icons__btn:focus-visible .cm-glass-icon__glass {
+  transform: translateY(-5px) rotate(-3deg);
+}
+.cm-glass-icons__btn:active .cm-glass-icon__glass {
+  transform: translateY(-1px) scale(0.97);
+  transition-duration: 100ms;
+}
+.cm-glass-icons__label {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, -4px);
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+  color: var(--cm-ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cm-glass-icons__btn:hover .cm-glass-icons__label,
+.cm-glass-icons__btn:focus-visible .cm-glass-icons__label,
+.cm-glass-icons__label--always {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-glass-icon__plate,
+  .cm-glass-icon__glass,
+  .cm-glass-icons__label { transition: none; }
+  .cm-glass-icons__btn:hover .cm-glass-icon__glass,
+  .cm-glass-icons__btn:focus-visible .cm-glass-icon__glass { transform: none; }
+  .cm-glass-icons__btn:hover .cm-glass-icon__plate,
+  .cm-glass-icons__btn:focus-visible .cm-glass-icon__plate { transform: rotate(14deg) translate(9%, -7%); }
 }

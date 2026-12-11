@@ -36,13 +36,13 @@ export function InsightsPanel({
   };
 
   return (
-    <section className="border-t border-indigo-400/15 bg-[#0a0f20] px-4 py-8 lg:px-8">
+    <section className="border-t border-indigo-400/15 bg-[#17130f] px-4 py-8 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-lg font-semibold text-white">
             Understand this codebase
           </h2>
-          <div className="flex gap-1 rounded-xl border border-indigo-400/20 bg-[#080c19] p-1" role="tablist" aria-label="Insight views">
+          <div className="flex gap-1 rounded-xl border border-indigo-400/20 bg-[#120f0c] p-1" role="tablist" aria-label="Insight views">
             {(
               [
                 ['tour', Compass, 'Guided tour'],
@@ -66,7 +66,7 @@ export function InsightsPanel({
         </div>
 
         {view === 'tour' && current && (
-          <div className="rounded-2xl border border-indigo-400/20 bg-[#10172e]/85 p-6">
+          <div className="rounded-2xl border border-indigo-400/20 bg-[#171410]/85 p-6">
             <div className="flex items-center justify-between gap-3">
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-300">
                 Step {Math.min(step, tour.length - 1) + 1} / {tour.length}
@@ -111,7 +111,7 @@ export function InsightsPanel({
         )}
 
         {view === 'impact' && (
-          <div className="rounded-2xl border border-indigo-400/20 bg-[#10172e]/85 p-6 space-y-4">
+          <div className="rounded-2xl border border-indigo-400/20 bg-[#171410]/85 p-6 space-y-4">
             <div className="flex flex-wrap items-center gap-3">
               <label htmlFor="impact-target" className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                 If I change…
@@ -120,7 +120,7 @@ export function InsightsPanel({
                 id="impact-target"
                 value={impactTarget}
                 onChange={(e) => setImpactTarget(e.target.value)}
-                className="min-h-11 rounded-lg border border-indigo-400/25 bg-[#080c19] px-3 py-2 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
+                className="min-h-11 rounded-lg border border-indigo-400/25 bg-[#120f0c] px-3 py-2 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
               >
                 {graph.modules.map((m) => (
                   <option key={m.id} value={m.id}>
@@ -132,7 +132,7 @@ export function InsightsPanel({
                 <span
                   className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
                     impact.risk === 'high'
-                      ? 'bg-[#ff5a3d]/15 text-[#ffb0a1]'
+                      ? 'bg-[#da7e62]/15 text-[#e0927b]'
                       : impact.risk === 'medium'
                         ? 'bg-amber-500/15 text-amber-300'
                         : 'bg-emerald-500/15 text-emerald-300'
@@ -151,7 +151,7 @@ export function InsightsPanel({
                       <li key={a.id}>
                         <button
                           onClick={() => (a.file ? onJumpToSource(a.file, a.line) : onSelectNode(a.id))}
-                          className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-indigo-400/15 bg-[#0b1022] px-3 py-2 text-left text-xs text-slate-200 transition hover:border-cyan-400/40 cursor-pointer"
+                          className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-indigo-400/15 bg-[#12100e] px-3 py-2 text-left text-xs text-slate-200 transition hover:border-cyan-400/40 cursor-pointer"
                         >
                           <span className="truncate font-mono">{a.label}</span>
                           <span className="shrink-0 rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
@@ -170,7 +170,7 @@ export function InsightsPanel({
         {view === 'domains' && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {domains.map((group) => (
-              <div key={group.domain} className="rounded-2xl border border-indigo-400/20 bg-[#10172e]/85 p-5">
+              <div key={group.domain} className="rounded-2xl border border-indigo-400/20 bg-[#171410]/85 p-5">
                 <h3 className="font-display text-sm font-semibold text-white">{group.domain}</h3>
                 <p className="mt-0.5 text-[11px] text-slate-400">
                   {group.modules.length} module{group.modules.length === 1 ? '' : 's'} · plain-language grouping by name and layer
@@ -180,7 +180,7 @@ export function InsightsPanel({
                     <li key={m.id}>
                       <button
                         onClick={() => onSelectNode(m.id)}
-                        className="flex min-h-11 w-full items-center justify-between rounded-lg border border-indigo-400/10 bg-[#0b1022] px-3 py-2 text-left text-xs text-slate-200 transition hover:border-cyan-400/40 cursor-pointer"
+                        className="flex min-h-11 w-full items-center justify-between rounded-lg border border-indigo-400/10 bg-[#12100e] px-3 py-2 text-left text-xs text-slate-200 transition hover:border-cyan-400/40 cursor-pointer"
                       >
                         <span className="truncate">{m.name}</span>
                         <span className="ml-2 shrink-0 font-mono text-[10px] uppercase text-slate-500">{m.layer}</span>

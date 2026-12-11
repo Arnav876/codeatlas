@@ -30,28 +30,28 @@ const LAYER_STYLES: Record<
 > = {
   presentation: {
     border: 'border-cyan-400/45',
-    bg: 'bg-[#0f1b38]/95',
+    bg: 'bg-[#1c1712]/95',
     badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
     dot: 'bg-cyan-400',
     iconBg: 'bg-cyan-500/15 text-cyan-300',
   },
   business: {
     border: 'border-indigo-400/50',
-    bg: 'bg-[#131b3a]/95',
+    bg: 'bg-[#2b231c]/95',
     badge: 'bg-indigo-500/20 text-indigo-200 border-indigo-400/30',
     dot: 'bg-indigo-400',
     iconBg: 'bg-indigo-500/20 text-indigo-300',
   },
   data: {
     border: 'border-emerald-400/45',
-    bg: 'bg-[#0d2229]/95',
+    bg: 'bg-[#1e1914]/95',
     badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
     dot: 'bg-emerald-400',
     iconBg: 'bg-emerald-500/15 text-emerald-300',
   },
   external: {
     border: 'border-amber-400/45',
-    bg: 'bg-[#221728]/95',
+    bg: 'bg-[#231c17]/95',
     badge: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
     dot: 'bg-amber-400',
     iconBg: 'bg-amber-500/15 text-amber-300',
@@ -79,32 +79,32 @@ export function CodeMapNode({ data }: NodeProps) {
     <div
       className={`min-w-[205px] max-w-[260px] rounded-xl border px-3.5 py-2.5 shadow-xl backdrop-blur-md transition-all duration-150 ${
         isUnresolved
-          ? 'border-dashed border-[#ff5a3d]/80 bg-[#2a1218]/95'
+          ? 'border-dashed border-[#da7e62]/80 bg-[#271915]/95'
           : `${style.bg} ${style.border}`
       } ${
         d.selected
-          ? 'ring-2 ring-[#ff5a3d] shadow-[0_0_25px_rgba(255,90,61,0.35)]'
+          ? 'ring-2 ring-[#63e6be] shadow-[0_0_25px_rgba(99,230,190,0.35)]'
           : d.highlighted
-            ? 'ring-2 ring-cyan-400 shadow-[0_0_22px_rgba(34,211,238,0.28)]'
+            ? 'ring-2 ring-cyan-400 shadow-[0_0_22px_rgba(99,230,190,0.28)]'
             : 'hover:border-indigo-300/70'
       }`}
     >
       <Handle
         type="target"
         position={Position.Left}
-        className="!w-2.5 !h-2.5 !bg-indigo-400 !border-2 !border-[#0b1022]"
+        className="!w-2.5 !h-2.5 !bg-indigo-400 !border-2 !border-[#12100e]"
       />
       <Handle
         type="target"
         position={Position.Top}
         id="top"
-        className="!w-2 !h-2 !bg-indigo-400/80 !border !border-[#0b1022]"
+        className="!w-2 !h-2 !bg-indigo-400/80 !border !border-[#12100e]"
       />
 
       <div className="flex items-start gap-2.5">
         <div
           className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
-            isUnresolved ? 'bg-[#ff5a3d]/20 text-[#ff5a3d]' : style.iconBg
+            isUnresolved ? 'bg-[#da7e62]/20 text-[#da7e62]' : style.iconBg
           }`}
         >
           <Icon className="h-3.5 w-3.5" />
@@ -126,13 +126,13 @@ export function CodeMapNode({ data }: NodeProps) {
         <span
           className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
             isUnresolved
-              ? 'border-[#ff5a3d]/40 bg-[#ff5a3d]/15 text-[#ff8670]'
+              ? 'border-[#da7e62]/40 bg-[#da7e62]/15 text-[#e0927b]'
               : style.badge
           }`}
         >
           <span
             className={`h-1.5 w-1.5 rounded-full ${
-              isUnresolved ? 'bg-[#ff5a3d]' : style.dot
+              isUnresolved ? 'bg-[#da7e62]' : style.dot
             }`}
           />
           {d.badge || d.layer}
@@ -148,13 +148,13 @@ export function CodeMapNode({ data }: NodeProps) {
       <Handle
         type="source"
         position={Position.Right}
-        className="!w-2.5 !h-2.5 !bg-cyan-400 !border-2 !border-[#0b1022]"
+        className="!w-2.5 !h-2.5 !bg-cyan-400 !border-2 !border-[#12100e]"
       />
       <Handle
         type="source"
         position={Position.Bottom}
         id="bottom"
-        className="!w-2 !h-2 !bg-cyan-400/80 !border !border-[#0b1022]"
+        className="!w-2 !h-2 !bg-cyan-400/80 !border !border-[#12100e]"
       />
     </div>
   );

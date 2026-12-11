@@ -16,11 +16,17 @@ const LAYER_PLAIN: Record<ArchLayer, string> = {
 };
 
 export function explainModule(graph: CodeGraph, mod: GraphModule): string {
+  // Exclude self-references: a module calling its own functions must not
+  // read as "Called from X. It calls into X."
   const callers = new Set(
-    graph.callEdges.filter((e) => e.toModule === mod.name).map((e) => e.fromModule)
+    graph.callEdges
+      .filter((e) => e.toModule === mod.name && e.fromModule && e.fromModule !== mod.name)
+      .map((e) => e.fromModule)
   );
   const callees = new Set(
-    graph.callEdges.filter((e) => e.fromModule === mod.name).map((e) => e.toModule)
+    graph.callEdges
+      .filter((e) => e.fromModule === mod.name && e.toModule && e.toModule !== mod.name)
+      .map((e) => e.toModule)
   );
   const dataOps = graph.dataEdges.filter((e) => e.fromModule === mod.name).length;
   const parts = [
@@ -191,6 +197,31 @@ export interface TourStep {
   line?: number;
 }
 
+
+/**
+ * Confirmed connections as drawn on the canvas: unique module->module and
+ * module->store links. stats.confirmedEdges counts every raw edge
+ * (imports + calls + data, duplicates included), which overstates what
+ * the map shows (sample: 40 raw vs 29 drawn).
+ */
+export function confirmedConnectionCount(graph: CodeGraph): number {
+  const seen = new Set<string>();
+  for (const e of graph.importEdges) {
+    if (e.certainty === 'confirmed' && e.from !== e.to) seen.add(`${e.from}->${e.to}`);
+  }
+  for (const e of graph.callEdges) {
+    if (e.certainty !== 'confirmed' || !e.fromModule || !e.toModule) continue;
+    if (e.fromModule === e.toModule) continue;
+    seen.add(`mod:${e.fromModule}->mod:${e.toModule}`);
+  }
+  for (const e of graph.dataEdges) {
+    if (e.certainty !== 'confirmed') continue;
+    const storeId = e.from.startsWith('store:') ? e.from : e.to;
+    seen.add(`mod:${e.fromModule}->${storeId}`);
+  }
+  return seen.size;
+}
+
 /** Guided walkthrough in learning order: entry → layers → flow → stores → risk. */
 export function guidedTour(graph: CodeGraph): TourStep[] {
   const steps: TourStep[] = [];
@@ -201,7 +232,7 @@ export function guidedTour(graph: CodeGraph): TourStep[] {
 
   steps.push({
     title: `Start with the whole picture — ${graph.projectName}`,
-    body: `${graph.stats.fileCount} files became ${graph.stats.moduleCount} modules and ${graph.stats.functionCount} functions, with ${graph.stats.confirmedEdges} confirmed connections. Everything in this tour is read from that map.`,
+    body: `${graph.stats.fileCount} files became ${graph.stats.moduleCount} modules and ${graph.stats.functionCount} functions, with ${confirmedConnectionCount(graph)} confirmed connections. Everything in this tour is read from that map.`,
   });
   if (entry) {
     steps.push({
@@ -236,7 +267,7 @@ export function guidedTour(graph: CodeGraph): TourStep[] {
   if (graph.dataStores.length) {
     steps.push({
       title: 'Where the data lives',
-      body: `${graph.dataStores.map((s) => s.name).slice(0, 4).join(', ')} — ${graph.stats.dataOpsCount} read/write/API operations point here.`,
+      body: `${graph.dataStores.map((s) => s.name).slice(0, 4).join(', ')} — ${graph.stats.dataOpsCount} read/write/API operation${graph.stats.dataOpsCount === 1 ? '' : 's'} point here.`,
       focusId: graph.dataStores[0].id,
     });
   }

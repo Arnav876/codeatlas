@@ -79,10 +79,10 @@ export function ParticleField({ className = '' }: { className?: string }) {
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle =
           p.hue < 0.62
-            ? 'rgba(148, 163, 255, 0.55)'
+            ? 'rgba(234, 216, 195, 0.55)'
             : p.hue < 0.9
-              ? 'rgba(103, 232, 249, 0.5)'
-              : 'rgba(255, 138, 112, 0.55)';
+              ? 'rgba(154, 228, 201, 0.5)'
+              : 'rgba(224, 146, 123, 0.55)';
         ctx.fill();
       }
       // Faint links between near neighbours — the "map" feel.
@@ -95,7 +95,7 @@ export function ParticleField({ className = '' }: { className?: string }) {
           const dy = a.y - b.y;
           const dist2 = dx * dx + dy * dy;
           if (dist2 < 92 * 92) {
-            ctx.strokeStyle = `rgba(129, 140, 248, ${0.14 * (1 - Math.sqrt(dist2) / 92)})`;
+            ctx.strokeStyle = `rgba(234, 216, 194, ${0.14 * (1 - Math.sqrt(dist2) / 92)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);

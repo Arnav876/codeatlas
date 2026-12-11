@@ -136,8 +136,8 @@ export function SourceNavScreen({
         id: `ctx-in-${c.id}`,
         source: c.from,
         target: activeFn.id,
-        style: { stroke: '#818cf8', strokeWidth: 2 },
-        markerEnd: { type: MarkerType.ArrowClosed, color: '#818cf8' },
+        style: { stroke: '#7c5837', strokeWidth: 2 },
+        markerEnd: { type: MarkerType.ArrowClosed, color: '#7c5837' },
       });
     });
 
@@ -163,7 +163,7 @@ export function SourceNavScreen({
           },
         });
       }
-      const color = c.certainty === 'unresolved' ? '#ff5a3d' : '#22d3ee';
+      const color = c.certainty === 'unresolved' ? '#da7e62' : '#0e7a5c';
       edges.push({
         id: `ctx-out-${c.id}`,
         source: activeFn.id,
@@ -182,9 +182,9 @@ export function SourceNavScreen({
   }, [activeFn, graph]);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_340px] h-[calc(100vh-64px)] min-h-[620px]">
+    <div className="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)_340px] flex-1 min-h-0 lg:overflow-hidden">
       {/* Project Explorer File Tree */}
-      <aside className="border-b lg:border-b-0 lg:border-r border-indigo-400/15 bg-[#0c1226] p-3 overflow-y-auto">
+      <aside className="min-h-0 border-b lg:border-b-0 lg:border-r border-indigo-400/15 bg-[#1c1712] p-3 overflow-y-auto">
         <div className="flex items-center gap-2 px-2 pb-2 text-xs font-semibold uppercase tracking-wider text-indigo-300">
           <FolderOpen className="h-3.5 w-3.5" />
           <span>Project Explorer</span>
@@ -198,7 +198,7 @@ export function SourceNavScreen({
                   onClick={() => onSelectLocation(mod.file, 1)}
                   className={`w-full flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition cursor-pointer ${
                     isSel
-                      ? 'bg-indigo-500/20 border border-indigo-400/40 text-white'
+                      ? 'bg-[rgba(212,163,115,0.30)] border border-[rgba(122,90,55,0.55)] border-l-4 text-[#2b2118] font-semibold'
                       : 'text-slate-300 hover:bg-white/5'
                   }`}
                 >
@@ -218,7 +218,7 @@ export function SourceNavScreen({
                         onClick={() => onSelectLocation(fn.file, fn.line)}
                         className={`w-full flex items-center justify-between rounded px-2 py-1 text-left font-mono text-[11px] transition cursor-pointer ${
                           activeFn?.id === fn.id
-                            ? 'bg-cyan-500/15 text-cyan-200'
+                            ? 'bg-[rgba(212,163,115,0.30)] text-[#2b2118] font-semibold'
                             : 'text-slate-400 hover:text-slate-100'
                         }`}
                       >
@@ -235,8 +235,8 @@ export function SourceNavScreen({
       </aside>
 
       {/* Syntax-Highlighted Code Editor */}
-      <section className="flex flex-col min-w-0 bg-[#080c18]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-400/15 bg-[#0e152b] px-4 py-2.5">
+      <section className="flex flex-col min-w-0 min-h-[480px] lg:min-h-0 bg-[#120f0c]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-indigo-400/15 bg-[#14110e] px-4 py-2.5">
           <div className="flex items-center gap-1.5 font-mono text-xs text-slate-300 min-w-0">
             <span className="text-indigo-300 truncate">{resolvedFile}</span>
             {activeFn && (
@@ -278,7 +278,7 @@ export function SourceNavScreen({
                 onClick={() => onSelectLocation(resolvedFile, lineNo)}
                 className={`group flex items-start gap-3 px-4 cursor-pointer transition-colors ${
                   isSelected
-                    ? 'bg-[#ff5a3d]/18 border-l-2 border-[#ff5a3d]'
+                    ? 'bg-[#da7e62]/18 border-l-2 border-[#da7e62]'
                     : isDef
                       ? 'bg-indigo-500/20 border-l-2 border-indigo-400'
                       : inFn
@@ -305,7 +305,7 @@ export function SourceNavScreen({
                         }}
                         className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium transition ${
                           b.kind === 'unresolved'
-                            ? 'bg-[#ff5a3d]/20 text-[#ff8670] border border-[#ff5a3d]/40'
+                            ? 'bg-[#da7e62]/20 text-[#e0927b] border border-[#da7e62]/40'
                             : b.kind === 'data'
                               ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/30'
                               : 'bg-cyan-500/15 text-cyan-200 border border-cyan-400/30 hover:bg-cyan-500/30 cursor-pointer'
@@ -324,7 +324,7 @@ export function SourceNavScreen({
       </section>
 
       {/* Live Bidirectional Graph Context */}
-      <aside className="flex flex-col border-t lg:border-t-0 lg:border-l border-indigo-400/15 bg-[#0c1226]">
+      <aside className="flex flex-col min-h-[380px] lg:min-h-0 border-t lg:border-t-0 lg:border-l border-indigo-400/15 bg-[#1c1712]">
         <div className="border-b border-indigo-400/15 px-4 py-2.5">
           <div className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
             Live Graph Context
@@ -333,7 +333,7 @@ export function SourceNavScreen({
             Click any source line to focus its symbol; click any graph node to jump to its code.
           </p>
         </div>
-        <div className="flex-1 relative bg-[#070b18]" data-lenis-prevent>
+        <div className="flex-1 min-h-[300px] lg:min-h-0 relative bg-[#110e0b]" data-lenis-prevent>
           <ReactFlow
             nodes={contextNodes}
             edges={contextEdges}
@@ -345,7 +345,7 @@ export function SourceNavScreen({
               if (d.file) onSelectLocation(d.file, d.line);
             }}
           >
-            <Background color="rgba(129, 140, 248, 0.1)" gap={20} />
+            <Background color="rgba(122, 90, 55, 0.18)" gap={20} />
           </ReactFlow>
         </div>
       </aside>

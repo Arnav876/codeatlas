@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import {
   Background,
   Controls,
@@ -22,13 +22,10 @@ import type { ArchLayer, CodeGraph, GraphModule, ParsedFunction } from '../../en
 import { graphNodeTypes, type CodeNodeData } from '../graph/CodeMapNode';
 import { explainFunction, explainModule, normalizeQuery, searchGraph } from '../../engine/insights';
 import { InsightsPanel } from '../panels/InsightsPanel';
+import { LayerStackView, STACK_LAYER_COLORS } from '../graph/LayerStackView';
+const Atlas3DView = lazy(() => import('../graph/Atlas3DView').then((m) => ({ default: m.Atlas3DView })));
 
-const LAYER_COLORS: Record<ArchLayer, string> = {
-  presentation: '#22d3ee',
-  business: '#818cf8',
-  data: '#10b981',
-  external: '#f59e0b',
-};
+const LAYER_COLORS: Record<ArchLayer, string> = STACK_LAYER_COLORS;
 import type { ScreenId } from '../layout/NavigationShell';
 
 interface ArchitectureScreenProps {
@@ -52,7 +49,7 @@ export function ArchitectureScreen({
     external: true,
   });
   const [abstraction, setAbstraction] = useState<'system' | 'module' | 'function'>('module');
-  const [layoutMode, setLayoutMode] = useState<'layered' | 'radial'>('layered');
+  const [layoutMode, setLayoutMode] = useState<'stack' | 'atlas3d' | 'layered' | 'radial'>('stack');
   const [hideUtilityNoise, setHideUtilityNoise] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(
@@ -129,8 +126,8 @@ export function ArchitectureScreen({
           source: `layer:${fromMod.layer}`,
           target: `layer:${toMod.layer}`,
           animated: true,
-          style: { stroke: '#818cf8', strokeWidth: 2 },
-          markerEnd: { type: MarkerType.ArrowClosed, color: '#818cf8' },
+          style: { stroke: '#7c5837', strokeWidth: 2 },
+          markerEnd: { type: MarkerType.ArrowClosed, color: '#7c5837' },
         });
       }
     } else if (abstraction === 'module') {
@@ -198,7 +195,7 @@ export function ArchitectureScreen({
             position: pos,
             data: {
               label: st.name,
-              sublabel: `${st.referencedBy.length} operations`,
+              sublabel: `${st.referencedBy.length} operation${st.referencedBy.length === 1 ? '' : 's'}`,
               layer: st.layer,
               badge: st.kind,
               kind: 'store',
@@ -221,10 +218,10 @@ export function ArchitectureScreen({
           source: imp.from,
           target: imp.to,
           label: 'imports',
-          labelStyle: { fill: '#94a3b8', fontSize: 10 },
-          labelBgStyle: { fill: '#0b1022', fillOpacity: 0.85 },
-          style: { stroke: '#64748b', strokeWidth: 1.5, strokeDasharray: '5 4' },
-          markerEnd: { type: MarkerType.ArrowClosed, color: '#64748b' },
+          labelStyle: { fill: '#463a2c', fontSize: 10 },
+          labelBgStyle: { fill: '#fffaf0', fillOpacity: 0.85 },
+          style: { stroke: '#8a6231', strokeWidth: 1.5, strokeDasharray: '5 4' },
+          markerEnd: { type: MarkerType.ArrowClosed, color: '#8a6231' },
         });
       }
 
@@ -242,13 +239,13 @@ export function ArchitectureScreen({
           target: toId,
           animated: call.certainty === 'confirmed',
           style: {
-            stroke: call.certainty === 'unresolved' ? '#ff5a3d' : '#818cf8',
+            stroke: call.certainty === 'unresolved' ? '#da7e62' : '#7c5837',
             strokeWidth: 2,
             strokeDasharray: call.certainty === 'confirmed' ? undefined : '5 4',
           },
           markerEnd: {
             type: MarkerType.ArrowClosed,
-            color: call.certainty === 'unresolved' ? '#ff5a3d' : '#818cf8',
+            color: call.certainty === 'unresolved' ? '#da7e62' : '#7c5837',
           },
         });
       }
@@ -262,14 +259,14 @@ export function ArchitectureScreen({
         const k = `data:${src}->${tgt}:${de.label}`;
         if (seenEdge.has(k)) continue;
         seenEdge.add(k);
-        const color = de.label === 'READ' ? '#10b981' : de.label === 'WRITE' ? '#ff5a3d' : '#22d3ee';
+        const color = de.label === 'READ' ? '#0e7a5c' : de.label === 'WRITE' ? '#da7e62' : '#0e7a5c';
         edgeList.push({
           id: k,
           source: src,
           target: tgt,
           label: de.label,
           labelStyle: { fill: color, fontSize: 10, fontWeight: 600 },
-          labelBgStyle: { fill: '#0b1022', fillOpacity: 0.9 },
+          labelBgStyle: { fill: '#fffaf0', fillOpacity: 0.9 },
           style: { stroke: color, strokeWidth: 2 },
           markerEnd: { type: MarkerType.ArrowClosed, color },
         });
@@ -330,13 +327,13 @@ export function ArchitectureScreen({
           target: c.to,
           animated: c.certainty === 'confirmed',
           style: {
-            stroke: c.certainty === 'confirmed' ? '#22d3ee' : '#f59e0b',
+            stroke: c.certainty === 'confirmed' ? '#0e7a5c' : '#8a5a24',
             strokeWidth: 1.75,
             strokeDasharray: c.certainty === 'confirmed' ? undefined : '4 4',
           },
           markerEnd: {
             type: MarkerType.ArrowClosed,
-            color: c.certainty === 'confirmed' ? '#22d3ee' : '#f59e0b',
+            color: c.certainty === 'confirmed' ? '#0e7a5c' : '#8a5a24',
           },
         });
       }
@@ -362,9 +359,9 @@ export function ArchitectureScreen({
 
   return (
     <>
-    <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)_310px] lg:h-[calc(100vh-64px)] min-h-[620px]">
+    <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)_310px] lg:h-[calc(100dvh-var(--cm-dock-offset,76px))] lg:min-h-[540px]">
       {/* Left Filters Panel (PDF Screen 2) */}
-      <aside className="border-b lg:border-b-0 lg:border-r border-indigo-400/15 bg-[#0c1226] p-4 overflow-y-auto space-y-5">
+      <aside className="min-h-0 border-b lg:border-b-0 lg:border-r border-indigo-400/15 bg-[#1c1712] p-4 overflow-y-auto space-y-5">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-300">
             <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -377,7 +374,7 @@ export function ArchitectureScreen({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Ask: where's the search?" aria-label="Search the map in plain language"
-              className="w-full rounded-lg border border-indigo-400/20 bg-[#121a35] pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+              className="w-full rounded-lg border border-indigo-400/20 bg-[#1c1712] pl-8 pr-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
             />
           </div>
           {searchQuery.trim() && (
@@ -385,7 +382,7 @@ export function ArchitectureScreen({
               {searchGraph(graph, searchQuery, 6).map((hit) => (
                 <li key={hit.id}>
                   <button
-                    onClick={() => setSelectedNodeId(hit.id)}
+                    onClick={() => { setSelectedNodeId(hit.id); setSearchQuery(''); }}
                     className="flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-cyan-400/20 bg-cyan-500/5 px-2.5 py-1.5 text-left text-xs text-slate-200 transition hover:border-cyan-400/50 cursor-pointer"
                   >
                     <span className="truncate font-mono">{hit.label}</span>
@@ -408,7 +405,7 @@ export function ArchitectureScreen({
             {ALL_LAYERS.map((layer) => (
               <label
                 key={layer}
-                className="flex items-center justify-between rounded-lg border border-indigo-400/10 bg-[#111833]/70 px-3 py-1.5 text-xs text-slate-200 cursor-pointer hover:border-indigo-400/35"
+                className="flex items-center justify-between rounded-lg border border-indigo-400/10 bg-[#1a1511]/70 px-3 py-1.5 text-xs text-slate-200 cursor-pointer hover:border-indigo-400/35"
               >
                 <span className="flex items-center gap-2 capitalize">
                   <span className="h-2.5 w-2.5 rounded-full" style={{ background: LAYER_COLORS[layer] }} aria-hidden="true" />
@@ -420,8 +417,12 @@ export function ArchitectureScreen({
                   />
                   {layer}
                 </span>
-                <span className="font-mono text-[10px] text-slate-400">
-                  {graph.modules.filter((m) => m.layer === layer).length}
+                <span
+                  className="font-mono text-[10px] text-slate-400"
+                  title="Modules + data stores in this layer (matches canvas nodes)"
+                >
+                  {graph.modules.filter((m) => m.layer === layer).length +
+                    graph.dataStores.filter((s) => s.layer === layer).length}
                 </span>
               </label>
             ))}
@@ -432,7 +433,7 @@ export function ArchitectureScreen({
           <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
             Abstraction Level
           </h3>
-          <div className="grid grid-cols-3 gap-1 rounded-xl border border-indigo-400/20 bg-[#080c19] p-1">
+          <div className="grid grid-cols-3 gap-1 rounded-xl border border-indigo-400/20 bg-[#120f0c] p-1">
             {(['system', 'module', 'function'] as const).map((lvl) => (
               <button
                 key={lvl}
@@ -455,9 +456,11 @@ export function ArchitectureScreen({
           </h3>
           <select
             value={layoutMode}
-            onChange={(e) => setLayoutMode(e.target.value as 'layered' | 'radial')}
-            className="w-full rounded-lg border border-indigo-400/20 bg-[#121a35] px-3 py-2 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
+            onChange={(e) => setLayoutMode(e.target.value as 'stack' | 'atlas3d' | 'layered' | 'radial')}
+            className="w-full rounded-lg border border-indigo-400/20 bg-[#1c1712] px-3 py-2 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
           >
+            <option value="stack">Glass Layer Stack</option>
+            <option value="atlas3d">3D Atlas (terrain)</option>
             <option value="layered">Auto (Layered Architecture)</option>
             <option value="radial">Radial Topology</option>
           </select>
@@ -467,7 +470,7 @@ export function ArchitectureScreen({
           <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
             Intelligent Simplification
           </h3>
-          <label className="flex items-center gap-2 rounded-lg border border-indigo-400/15 bg-[#111833]/70 px-3 py-2 text-xs text-slate-300 cursor-pointer">
+          <label className="flex items-center gap-2 rounded-lg border border-indigo-400/15 bg-[#1a1511]/70 px-3 py-2 text-xs text-slate-300 cursor-pointer">
             <input
               type="checkbox"
               checked={hideUtilityNoise}
@@ -480,9 +483,9 @@ export function ArchitectureScreen({
       </aside>
 
       {/* Center Interactive Graph Canvas */}
-      <div className="relative bg-[#070b18]" data-lenis-prevent>
+      <div className="relative min-h-[440px] lg:min-h-0 bg-[var(--cm-surface-obsidian)]" data-lenis-prevent>
         <div className="pointer-events-none absolute left-4 top-3 z-10 flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-indigo-400/25 bg-[#0e152b]/90 px-3 py-1 text-[11px] font-medium text-slate-200 backdrop-blur">
+          <span className="rounded-full border border-indigo-400/25 bg-[#14110e]/90 px-3 py-1 text-[11px] font-medium text-slate-200 backdrop-blur">
             {nodes.length} nodes · {edges.length} edges · {abstraction.toUpperCase()} view
           </span>
           <span className="rounded-full border border-emerald-400/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-300 backdrop-blur">
@@ -490,7 +493,29 @@ export function ArchitectureScreen({
           </span>
         </div>
 
+        {layoutMode === 'atlas3d' ? (
+          <Suspense fallback={<div className="flex h-full min-h-[560px] items-center justify-center font-mono text-xs text-[#7c5837]">Loading 3D Atlas…</div>}>
+            <Atlas3DView
+              graph={graph}
+              visibleLayers={visibleLayers}
+              hideUtilityNoise={hideUtilityNoise}
+              searchQuery={searchQuery}
+              selectedNodeId={selectedNodeId}
+              onSelect={setSelectedNodeId}
+            />
+          </Suspense>
+        ) : layoutMode === 'stack' ? (
+          <LayerStackView
+            graph={graph}
+            visibleLayers={visibleLayers}
+            hideUtilityNoise={hideUtilityNoise}
+            searchQuery={searchQuery}
+            selectedNodeId={selectedNodeId}
+            onSelect={setSelectedNodeId}
+          />
+        ) : (
         <ReactFlow
+          key={`${layoutMode}-${abstraction}`}
           nodes={nodes}
           edges={edges}
           nodeTypes={graphNodeTypes}
@@ -500,22 +525,26 @@ export function ArchitectureScreen({
           minZoom={0.25}
           maxZoom={2.2}
         >
-          <Background color="rgba(129, 140, 248, 0.14)" gap={24} />
+          <Background color="rgba(122, 90, 55, 0.2)" gap={24} />
           <Controls />
           <MiniMap
+            pannable
+            zoomable
+            style={{ width: 112, height: 78 }}
             nodeColor={(n) => {
               const l = (n.data as CodeNodeData)?.layer;
-              if (l === 'presentation') return '#22d3ee';
-              if (l === 'data') return '#10b981';
-              if (l === 'external') return '#f59e0b';
-              return '#818cf8';
+              if (l === 'presentation') return '#0e7a5c';
+              if (l === 'data') return '#0e7a5c';
+              if (l === 'external') return '#8a5a24';
+              return '#7c5837';
             }}
           />
         </ReactFlow>
+        )}
       </div>
 
       {/* Right Node Inspector Drawer */}
-      <aside className="border-t lg:border-t-0 lg:border-l border-indigo-400/15 bg-[#0c1226] p-4 overflow-y-auto space-y-4">
+      <aside className="min-h-0 border-t lg:border-t-0 lg:border-l border-indigo-400/15 bg-[#1c1712] p-4 overflow-y-auto space-y-4">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
             Component Inspector
@@ -525,7 +554,7 @@ export function ArchitectureScreen({
 
         {selectedModule ? (
           <div className="space-y-4">
-            <div className="rounded-xl border border-indigo-400/25 bg-[#121a35] p-3.5">
+            <div className="rounded-xl border border-indigo-400/25 bg-[#1c1712] p-3.5">
               <div className="text-sm font-bold text-white">{selectedModule.name}</div>
               <div className="mt-1 font-mono text-[11px] text-cyan-300 break-all">
                 {selectedModule.file}
@@ -562,7 +591,7 @@ export function ArchitectureScreen({
                 {selectedModule.functions.map((fn) => (
                   <div
                     key={fn.id}
-                    className="rounded-lg border border-indigo-400/15 bg-[#10172e] p-2.5 text-xs"
+                    className="rounded-lg border border-indigo-400/15 bg-[#171410] p-2.5 text-xs"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono font-semibold text-slate-100 truncate">
@@ -602,7 +631,7 @@ export function ArchitectureScreen({
                     <button
                       key={e.id}
                       onClick={() => onJumpToSource(e.file, e.line)}
-                      className="w-full flex items-center justify-between rounded-lg border border-indigo-400/10 bg-[#10172e] px-2.5 py-1.5 text-left hover:border-indigo-400/40 cursor-pointer"
+                      className="w-full flex items-center justify-between rounded-lg border border-indigo-400/10 bg-[#171410] px-2.5 py-1.5 text-left hover:border-indigo-400/40 cursor-pointer"
                     >
                       <span className="truncate text-slate-200">
                         {e.fromModule} → {e.toModule}
@@ -615,7 +644,7 @@ export function ArchitectureScreen({
           </div>
         ) : selectedFn ? (
           <div className="space-y-3">
-            <div className="rounded-xl border border-indigo-400/25 bg-[#121a35] p-3.5">
+            <div className="rounded-xl border border-indigo-400/25 bg-[#1c1712] p-3.5">
               <div className="font-mono text-sm font-bold text-white">{selectedFn.name}()</div>
               <div className="mt-1 font-mono text-[11px] text-cyan-300">
                 {selectedFn.file}:{selectedFn.line}–{selectedFn.endLine}
@@ -640,7 +669,7 @@ export function ArchitectureScreen({
             </div>
           </div>
         ) : selectedStore ? (
-          <div className="rounded-xl border border-emerald-400/25 bg-[#0f2128] p-3.5 space-y-2">
+          <div className="rounded-xl border border-emerald-400/25 bg-[#1e1914] p-3.5 space-y-2">
             <div className="text-sm font-bold text-white">{selectedStore.name}</div>
             <div className="text-xs text-emerald-300">{selectedStore.kind}</div>
             <div className="space-y-1.5 pt-2">
@@ -659,7 +688,7 @@ export function ArchitectureScreen({
             </div>
           </div>
         ) : (
-          <div className="rounded-xl border border-indigo-400/15 bg-[#10172e] p-4 text-xs text-slate-400 space-y-2">
+          <div className="rounded-xl border border-indigo-400/15 bg-[#171410] p-4 text-xs text-slate-400 space-y-2">
             <div className="flex items-center gap-2 text-slate-200 font-semibold">
               <Sparkles className="h-4 w-4 text-indigo-400" />
               <span>Select any node</span>
@@ -672,7 +701,7 @@ export function ArchitectureScreen({
               <div className="flex items-center gap-1.5 text-emerald-300">
                 <CheckCircle2 className="h-3.5 w-3.5" /> Solid edge: confirmed relationship
               </div>
-              <div className="flex items-center gap-1.5 text-[#ff8670]">
+              <div className="flex items-center gap-1.5 text-[#e0927b]">
                 <AlertCircle className="h-3.5 w-3.5" /> Dashed coral: unresolved / dynamic
               </div>
             </div>

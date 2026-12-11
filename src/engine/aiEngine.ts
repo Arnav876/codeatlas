@@ -270,7 +270,7 @@ function buildDataFlowAnswer(graph: CodeGraph, q: string): AiAnswer {
 
   return {
     question: q,
-    headline: `Found ${graph.dataEdges.length} data movement operations across ${graph.dataStores.length} stores`,
+    headline: `Found ${graph.dataEdges.length} data movement operation${graph.dataEdges.length === 1 ? '' : 's'} across ${graph.dataStores.length} store${graph.dataStores.length === 1 ? '' : 's'}`,
     summary: `Data enters through ${graph.modules.filter((m) => m.layer === 'presentation').map((m) => m.name).join(', ') || 'entry modules'} and flows through read/write persistence boundaries listed below.`,
     steps,
     citations: steps.map((s) => s.citation!),

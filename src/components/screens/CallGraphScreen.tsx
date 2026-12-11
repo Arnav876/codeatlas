@@ -151,7 +151,7 @@ export function CallGraphScreen({
     const edgeList: Edge[] = Array.from(collectedEdges.values()).map((e) => {
       const isUnres = e.certainty === 'unresolved';
       const isInf = e.certainty === 'inferred';
-      const color = isUnres ? '#ff5a3d' : isInf ? '#f59e0b' : '#22d3ee';
+      const color = isUnres ? '#da7e62' : isInf ? '#8a5a24' : '#0e7a5c';
       return {
         id: e.id,
         source: e.from,
@@ -159,7 +159,7 @@ export function CallGraphScreen({
         animated: e.certainty === 'confirmed',
         label: isUnres ? `UNRESOLVED · L${e.line}` : `L${e.line}`,
         labelStyle: { fill: color, fontSize: 10, fontWeight: 600 },
-        labelBgStyle: { fill: '#0b1022', fillOpacity: 0.9 },
+        labelBgStyle: { fill: '#fffaf0', fillOpacity: 0.9 },
         style: {
           stroke: color,
           strokeWidth: 2,
@@ -182,9 +182,9 @@ export function CallGraphScreen({
   );
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[270px_minmax(0,1fr)_310px] h-[calc(100vh-64px)] min-h-[620px]">
+    <div className="grid grid-cols-1 lg:grid-cols-[270px_minmax(0,1fr)_310px] flex-1 min-h-0 lg:overflow-hidden">
       {/* Left Filter Panel (PDF Screen 3) */}
-      <aside className="border-b lg:border-b-0 lg:border-r border-indigo-400/15 bg-[#0c1226] p-4 overflow-y-auto space-y-5">
+      <aside className="min-h-0 border-b lg:border-b-0 lg:border-r border-indigo-400/15 bg-[#1c1712] p-4 overflow-y-auto space-y-5">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-cyan-300">
             <GitFork className="h-3.5 w-3.5" />
@@ -196,7 +196,7 @@ export function CallGraphScreen({
           <select
             value={activeFnId}
             onChange={(e) => onSelectFocusFn(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-indigo-400/25 bg-[#121a35] px-2.5 py-2 font-mono text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
+            className="mt-1.5 w-full rounded-lg border border-indigo-400/25 bg-[#1c1712] px-2.5 py-2 font-mono text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
           >
             {selectableFunctions.map((fn) => (
               <option key={fn.id} value={fn.id}>
@@ -211,7 +211,7 @@ export function CallGraphScreen({
             Call Type
           </h3>
           <div className="space-y-1.5 text-xs">
-            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#111833]/70 px-3 py-1.5 cursor-pointer">
+            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#1a1511]/70 px-3 py-1.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={showDirect}
@@ -220,7 +220,7 @@ export function CallGraphScreen({
               />
               <span>Direct Calls (hop 1)</span>
             </label>
-            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#111833]/70 px-3 py-1.5 cursor-pointer">
+            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#1a1511]/70 px-3 py-1.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={showIndirect}
@@ -229,12 +229,12 @@ export function CallGraphScreen({
               />
               <span>Indirect Calls (multi-hop)</span>
             </label>
-            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#111833]/70 px-3 py-1.5 cursor-pointer">
+            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#1a1511]/70 px-3 py-1.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={showExternalOrUnresolved}
                 onChange={(e) => setShowExternalOrUnresolved(e.target.checked)}
-                className="accent-[#ff5a3d]"
+                className="accent-[#da7e62]"
               />
               <span>External &amp; Unresolved Calls</span>
             </label>
@@ -253,7 +253,7 @@ export function CallGraphScreen({
             ].map((opt) => (
               <label
                 key={opt.id}
-                className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#111833]/70 px-3 py-1.5 cursor-pointer"
+                className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#1a1511]/70 px-3 py-1.5 cursor-pointer"
               >
                 <input
                   type="radio"
@@ -287,12 +287,12 @@ export function CallGraphScreen({
       </aside>
 
       {/* Center Call Graph Canvas */}
-      <div className="relative bg-[#070b18]" data-lenis-prevent>
+      <div className="relative min-h-[440px] lg:min-h-0 bg-[#110e0b]" data-lenis-prevent>
         <div className="pointer-events-none absolute left-4 top-3 z-10 flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-cyan-400/25 bg-[#0e152b]/90 px-3 py-1 font-mono text-[11px] text-cyan-200 backdrop-blur">
+          <span className="rounded-full border border-cyan-400/25 bg-[#14110e]/90 px-3 py-1 font-mono text-[11px] text-cyan-200 backdrop-blur">
             {activeFn ? `${activeFn.qualifiedName}()` : 'No function selected'}
           </span>
-          <span className="rounded-full border border-indigo-400/20 bg-[#0e152b]/90 px-2.5 py-1 text-[11px] text-slate-300">
+          <span className="rounded-full border border-indigo-400/20 bg-[#14110e]/90 px-2.5 py-1 text-[11px] text-slate-300">
             Click any node to pivot focus
           </span>
         </div>
@@ -309,16 +309,16 @@ export function CallGraphScreen({
             }
           }}
         >
-          <Background color="rgba(34, 211, 238, 0.1)" gap={24} />
+          <Background color="rgba(91, 211, 167, 0.1)" gap={24} />
           <Controls />
-          <MiniMap />
+          <MiniMap pannable zoomable style={{ width: 112, height: 78 }} />
         </ReactFlow>
       </div>
 
       {/* Right Call Evidence Panel */}
-      <aside className="border-t lg:border-t-0 lg:border-l border-indigo-400/15 bg-[#0c1226] p-4 overflow-y-auto space-y-4">
+      <aside className="min-h-0 border-t lg:border-t-0 lg:border-l border-indigo-400/15 bg-[#1c1712] p-4 overflow-y-auto space-y-4">
         {activeFn && (
-          <div className="rounded-xl border border-indigo-400/25 bg-[#121a35] p-3.5">
+          <div className="rounded-xl border border-indigo-400/25 bg-[#1c1712] p-3.5">
             <div className="font-mono text-sm font-bold text-white">{activeFn.signature}</div>
             <div className="mt-1 font-mono text-[11px] text-cyan-300">
               {activeFn.file}:{activeFn.line}–{activeFn.endLine}
@@ -343,13 +343,13 @@ export function CallGraphScreen({
                 onClick={() => onJumpToSource(e.file, e.line)}
                 className={`w-full rounded-xl border p-2.5 text-left transition cursor-pointer ${
                   e.certainty === 'unresolved'
-                    ? 'border-[#ff5a3d]/40 bg-[#261217]'
-                    : 'border-indigo-400/15 bg-[#10172e] hover:border-cyan-400/45'
+                    ? 'border-[#da7e62]/40 bg-[#241814]'
+                    : 'border-indigo-400/15 bg-[#171410] hover:border-cyan-400/45'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 text-xs font-semibold">
                   <span className="flex items-center gap-1 text-slate-100 truncate">
-                    {e.fromFunction} <ArrowRight className="h-3 w-3 text-cyan-400 shrink-0" />{' '}
+                    {e.fromFunction} <ArrowRight className="h-3.5 w-3.5 text-[#8a6231] shrink-0" strokeWidth={2.5} />{' '}
                     {e.toFunction}
                   </span>
                   <span className="font-mono text-[10px] text-cyan-300 shrink-0">L{e.line}</span>
@@ -358,7 +358,7 @@ export function CallGraphScreen({
                   {e.evidence}
                 </div>
                 {e.certainty !== 'confirmed' && (
-                  <div className="mt-1.5 inline-flex items-center gap-1 rounded bg-[#ff5a3d]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#ff8670]">
+                  <div className="mt-1.5 inline-flex items-center gap-1 rounded bg-[#da7e62]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#e0927b]">
                     <AlertTriangle className="h-3 w-3" /> {e.certainty.toUpperCase()} — not statically proven
                   </div>
                 )}

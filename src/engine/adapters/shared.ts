@@ -4,6 +4,18 @@ export function inferLayerFromName(path: string, content: string): { layer: Arch
   const p = path.toLowerCase();
   const c = content.toLowerCase();
 
+  // External boundary first: src/external/PaymentGatewayClient contains
+  // both "gateway" and "api"-adjacent hints but is NOT presentation.
+  if (
+    /(^|\/)external(\/|$)/.test(p) ||
+    p.includes('paymentgateway') ||
+    p.includes('payment_gateway') ||
+    p.includes('webhook') ||
+    (p.includes('client') && !p.includes('controller'))
+  ) {
+    return { layer: 'external', entityKind: 'ExternalSystem' };
+  }
+
   if (
     p.includes('controller') ||
     p.includes('gateway') ||

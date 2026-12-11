@@ -121,10 +121,10 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
           source: ce.from,
           target: ce.to,
           label: `flow · L${ce.line}`,
-          labelStyle: { fill: '#94a3b8', fontSize: 10 },
-          labelBgStyle: { fill: '#0b1022', fillOpacity: 0.85 },
-          style: { stroke: '#6366f1', strokeWidth: 1.75, strokeDasharray: '4 4' },
-          markerEnd: { type: MarkerType.ArrowClosed, color: '#6366f1' },
+          labelStyle: { fill: '#463a2c', fontSize: 10 },
+          labelBgStyle: { fill: '#fffaf0', fillOpacity: 0.85 },
+          style: { stroke: '#463a2c', strokeWidth: 1.75, strokeDasharray: '4 4' },
+          markerEnd: { type: MarkerType.ArrowClosed, color: '#463a2c' },
         });
       }
     }
@@ -132,7 +132,7 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
     for (const de of filteredDataEdges) {
       if (!nodeIds.has(de.from) || !nodeIds.has(de.to)) continue;
       const color =
-        de.label === 'READ' ? '#10b981' : de.label === 'WRITE' ? '#ff5a3d' : '#22d3ee';
+        de.label === 'READ' ? '#0e7a5c' : de.label === 'WRITE' ? '#da7e62' : '#0e7a5c';
       edgeList.push({
         id: de.id,
         source: de.from,
@@ -140,7 +140,7 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
         animated: true,
         label: `${de.label} · L${de.line}`,
         labelStyle: { fill: color, fontSize: 10, fontWeight: 700 },
-        labelBgStyle: { fill: '#0b1022', fillOpacity: 0.92 },
+        labelBgStyle: { fill: '#fffaf0', fillOpacity: 0.92 },
         style: { stroke: color, strokeWidth: 2.5 },
         markerEnd: { type: MarkerType.ArrowClosed, color },
       });
@@ -159,9 +159,9 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
   ]);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)_320px] h-[calc(100vh-64px)] min-h-[620px]">
+    <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)_320px] flex-1 min-h-0 lg:overflow-hidden">
       {/* Left Filters Panel (PDF Screen 4) */}
-      <aside className="border-b lg:border-b-0 lg:border-r border-indigo-400/15 bg-[#0c1226] p-4 overflow-y-auto space-y-5">
+      <aside className="min-h-0 border-b lg:border-b-0 lg:border-r border-indigo-400/15 bg-[#1c1712] p-4 overflow-y-auto space-y-5">
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-300">
           <ArrowLeftRight className="h-3.5 w-3.5" />
           <span>Data Flow Tracer</span>
@@ -172,7 +172,7 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
             Flow Type
           </h3>
           <div className="space-y-1.5 text-xs">
-            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#111833]/70 px-3 py-1.5 cursor-pointer">
+            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#1a1511]/70 px-3 py-1.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={showDataFlow}
@@ -181,7 +181,7 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
               />
               <span>Data Flow (R/W &amp; API)</span>
             </label>
-            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#111833]/70 px-3 py-1.5 cursor-pointer">
+            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#1a1511]/70 px-3 py-1.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={showControlFlow}
@@ -198,7 +198,7 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
             Show Operations
           </h3>
           <div className="space-y-1.5 text-xs">
-            <label className="flex items-center justify-between rounded-lg border border-indigo-400/10 bg-[#111833]/70 px-3 py-1.5 cursor-pointer">
+            <label className="flex items-center justify-between rounded-lg border border-indigo-400/10 bg-[#1a1511]/70 px-3 py-1.5 cursor-pointer">
               <span className="flex items-center gap-2">
                 <input
                   type="checkbox"
@@ -210,19 +210,19 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
               </span>
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
             </label>
-            <label className="flex items-center justify-between rounded-lg border border-indigo-400/10 bg-[#111833]/70 px-3 py-1.5 cursor-pointer">
+            <label className="flex items-center justify-between rounded-lg border border-indigo-400/10 bg-[#1a1511]/70 px-3 py-1.5 cursor-pointer">
               <span className="flex items-center gap-2">
                 <input
                   type="checkbox"
                   checked={showWrites}
                   onChange={(e) => setShowWrites(e.target.checked)}
-                  className="accent-[#ff5a3d]"
+                  className="accent-[#da7e62]"
                 />
                 Write Operations
               </span>
-              <span className="h-2 w-2 rounded-full bg-[#ff5a3d]" />
+              <span className="h-2 w-2 rounded-full bg-[#da7e62]" />
             </label>
-            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#111833]/70 px-3 py-1.5 cursor-pointer">
+            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#1a1511]/70 px-3 py-1.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={showStores}
@@ -231,7 +231,7 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
               />
               <span>Data Stores</span>
             </label>
-            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#111833]/70 px-3 py-1.5 cursor-pointer">
+            <label className="flex items-center gap-2 rounded-lg border border-indigo-400/10 bg-[#1a1511]/70 px-3 py-1.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={showExternalApis}
@@ -250,7 +250,7 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
           <select
             value={useCase}
             onChange={(e) => setUseCase(e.target.value as 'workflow' | 'all')}
-            className="w-full rounded-lg border border-indigo-400/20 bg-[#121a35] px-3 py-2 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
+            className="w-full rounded-lg border border-indigo-400/20 bg-[#1c1712] px-3 py-2 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
           >
             <option value="workflow">Customer Transaction (Primary Flow)</option>
             <option value="all">All Codebase Data Operations</option>
@@ -259,15 +259,15 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
       </aside>
 
       {/* Center Data Flow Graph */}
-      <div className="relative bg-[#070b18]" data-lenis-prevent>
+      <div className="relative min-h-[440px] lg:min-h-0 bg-[#110e0b]" data-lenis-prevent>
         <div className="pointer-events-none absolute left-4 top-3 z-10 flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-emerald-400/30 bg-[#0e152b]/90 px-3 py-1 text-[11px] text-emerald-300">
+          <span className="rounded-full border border-emerald-400/30 bg-[#14110e]/90 px-3 py-1 text-[11px] text-emerald-300">
             Green = READ
           </span>
-          <span className="rounded-full border border-[#ff5a3d]/35 bg-[#0e152b]/90 px-3 py-1 text-[11px] text-[#ff8670]">
+          <span className="rounded-full border border-[#da7e62]/35 bg-[#14110e]/90 px-3 py-1 text-[11px] text-[#e0927b]">
             Coral = WRITE
           </span>
-          <span className="rounded-full border border-cyan-400/30 bg-[#0e152b]/90 px-3 py-1 text-[11px] text-cyan-300">
+          <span className="rounded-full border border-cyan-400/30 bg-[#14110e]/90 px-3 py-1 text-[11px] text-cyan-300">
             Cyan = External API
           </span>
         </div>
@@ -283,14 +283,14 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
             if (d.file) onJumpToSource(d.file, d.line);
           }}
         >
-          <Background color="rgba(16, 185, 129, 0.09)" gap={24} />
+          <Background color="rgba(49, 183, 134, 0.09)" gap={24} />
           <Controls />
-          <MiniMap />
+          <MiniMap pannable zoomable style={{ width: 112, height: 78 }} />
         </ReactFlow>
       </div>
 
       {/* Right Provenance & Evidence Audit */}
-      <aside className="border-t lg:border-t-0 lg:border-l border-indigo-400/15 bg-[#0c1226] p-4 overflow-y-auto space-y-4">
+      <aside className="min-h-0 border-t lg:border-t-0 lg:border-l border-indigo-400/15 bg-[#1c1712] p-4 overflow-y-auto space-y-4">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
             Edge Provenance ({provenanceRows.length})
@@ -299,7 +299,7 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
         </div>
 
         {provenanceRows.length === 0 ? (
-          <div className="rounded-xl border border-indigo-400/15 bg-[#10172e] p-4 text-xs text-slate-400">
+          <div className="rounded-xl border border-indigo-400/15 bg-[#171410] p-4 text-xs text-slate-400">
             No data operations match the current filter selection.
           </div>
         ) : (
@@ -308,7 +308,7 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
               <button
                 key={de.id}
                 onClick={() => onJumpToSource(de.file, de.line)}
-                className="w-full rounded-xl border border-indigo-400/15 bg-[#10172e] p-3 text-left transition hover:border-emerald-400/45 cursor-pointer"
+                className="w-full rounded-xl border border-indigo-400/15 bg-[#171410] p-3 text-left transition hover:border-emerald-400/45 cursor-pointer"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
@@ -316,7 +316,7 @@ export function DataFlowScreen({ graph, onJumpToSource }: DataFlowScreenProps) {
                       de.label === 'READ'
                         ? 'bg-emerald-500/20 text-emerald-300'
                         : de.label === 'WRITE'
-                          ? 'bg-[#ff5a3d]/20 text-[#ff8670]'
+                          ? 'bg-[#da7e62]/20 text-[#e0927b]'
                           : 'bg-cyan-500/20 text-cyan-300'
                     }`}
                   >

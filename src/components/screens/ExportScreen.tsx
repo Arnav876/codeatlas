@@ -104,12 +104,12 @@ export function ExportScreen({ graph }: ExportScreenProps) {
 
       <div className="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] gap-6">
         {/* Left Controls */}
-        <div className="space-y-5 rounded-2xl border border-indigo-400/20 bg-[#10172e] p-5">
+        <div className="space-y-5 rounded-2xl border border-indigo-400/20 bg-[#171410] p-5">
           <div>
             <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
               Visualization View
             </label>
-            <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-xl bg-[#080c19] p-1 border border-indigo-400/15">
+            <div className="mt-2 grid grid-cols-3 gap-1.5 rounded-xl bg-[#120f0c] p-1 border border-indigo-400/15">
               {(['architecture', 'workflow', 'dataflow'] as const).map((v) => (
                 <button
                   key={v}
@@ -131,7 +131,7 @@ export function ExportScreen({ graph }: ExportScreenProps) {
               Export Options
             </label>
             <div className="mt-2 space-y-2 text-xs">
-              <label className="flex items-center gap-2.5 rounded-xl border border-indigo-400/15 bg-[#0b1022] px-3 py-2 cursor-pointer">
+              <label className="flex items-center gap-2.5 rounded-xl border border-indigo-400/15 bg-[#12100e] px-3 py-2 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includeLegend}
@@ -140,7 +140,7 @@ export function ExportScreen({ graph }: ExportScreenProps) {
                 />
                 <span>Include architectural layer legend</span>
               </label>
-              <label className="flex items-center gap-2.5 rounded-xl border border-indigo-400/15 bg-[#0b1022] px-3 py-2 cursor-pointer">
+              <label className="flex items-center gap-2.5 rounded-xl border border-indigo-400/15 bg-[#12100e] px-3 py-2 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includeSourceLinks}
@@ -149,7 +149,7 @@ export function ExportScreen({ graph }: ExportScreenProps) {
                 />
                 <span>Include file &amp; line provenance labels</span>
               </label>
-              <label className="flex items-center gap-2.5 rounded-xl border border-indigo-400/15 bg-[#0b1022] px-3 py-2 cursor-pointer">
+              <label className="flex items-center gap-2.5 rounded-xl border border-indigo-400/15 bg-[#12100e] px-3 py-2 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includeDepDetails}
@@ -194,15 +194,15 @@ export function ExportScreen({ graph }: ExportScreenProps) {
               className="flex flex-col items-center gap-1.5 rounded-xl border border-violet-400/30 bg-violet-500/15 p-3 text-xs font-semibold text-violet-100 hover:bg-violet-500/25 transition cursor-pointer"
             >
               <Braces className="h-4 w-4 text-violet-300" />
-              <span>Graph JSON</span>
+              <span>Export Graph JSON</span>
               <span className="text-[10px] font-normal text-slate-400">Share / re-import</span>
             </button>
 
             <button
               onClick={handlePrintPdf}
-              className="flex flex-col items-center gap-1.5 rounded-xl border border-[#ff5a3d]/35 bg-[#ff5a3d]/15 p-3 text-xs font-semibold text-[#ffd1c8] hover:bg-[#ff5a3d]/25 transition cursor-pointer"
+              className="flex flex-col items-center gap-1.5 rounded-xl border border-[#da7e62]/35 bg-[#da7e62]/15 p-3 text-xs font-semibold text-[#e0927b] hover:bg-[#da7e62]/25 transition cursor-pointer"
             >
-              <Printer className="h-4 w-4 text-[#ff8670]" />
+              <Printer className="h-4 w-4 text-[#e0927b]" />
               <span>Report / PDF</span>
               <span className="text-[10px] font-normal text-slate-400">Print review</span>
             </button>
@@ -210,7 +210,7 @@ export function ExportScreen({ graph }: ExportScreenProps) {
         </div>
 
         {/* Right Live Preview */}
-        <div className="rounded-2xl border border-indigo-400/20 bg-[#0b1022] p-4 flex flex-col">
+        <div className="rounded-2xl border border-indigo-400/20 bg-[#12100e] p-4 flex flex-col">
           <div className="flex items-center justify-between pb-3 border-b border-indigo-400/15">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-cyan-300">
               <Eye className="h-3.5 w-3.5" /> Live Export Preview
@@ -220,7 +220,7 @@ export function ExportScreen({ graph }: ExportScreenProps) {
             </span>
           </div>
           <div
-            className="mt-4 overflow-hidden rounded-xl border border-indigo-400/15 bg-[#070a15]"
+            className="mt-4 overflow-hidden rounded-xl border border-indigo-400/15 bg-[#0f0d0a]"
             dangerouslySetInnerHTML={{ __html: svgMarkup }}
           />
         </div>
@@ -244,10 +244,10 @@ function buildExportSvg(
   includeSourceLinks: boolean
 ): string {
   const layerColors: Record<string, string> = {
-    presentation: '#22d3ee',
-    business: '#818cf8',
-    data: '#10b981',
-    external: '#f59e0b',
+    presentation: '#e8c39a',
+    business: '#d99a5b',
+    data: '#63e6be',
+    external: '#c98a7a',
   };
 
   const layerX: Record<string, number> = {
@@ -271,18 +271,18 @@ function buildExportSvg(
         sub: includeSourceLinks ? `${m.file} (${m.functions.length} fns)` : `${m.functions.length} functions`,
         x: layerX[m.layer] ?? 330,
         y: 80 + row * 95,
-        color: layerColors[m.layer] || '#818cf8',
+        color: layerColors[m.layer] || '#ead8c2',
       });
     }
     for (const e of graph.importEdges) {
-      edges.push({ from: e.from, to: e.to, color: '#94a3b8', dashed: true });
+      edges.push({ from: e.from, to: e.to, color: '#dec3a1', dashed: true });
     }
     for (const c of graph.callEdges) {
       if (c.fromModule && c.toModule && c.fromModule !== c.toModule) {
         edges.push({
           from: `mod:${c.fromModule}`,
           to: `mod:${c.toModule}`,
-          color: c.certainty === 'unresolved' ? '#ff5a3d' : '#818cf8',
+          color: c.certainty === 'unresolved' ? '#da7e62' : '#ead8c2',
           dashed: c.certainty !== 'confirmed',
         });
       }
@@ -297,14 +297,14 @@ function buildExportSvg(
         sub: includeSourceLinks ? `${w.file}:${w.line}` : w.layer,
         x: 60 + col * 340,
         y: 90 + row * 120,
-        color: layerColors[w.layer] || '#22d3ee',
+        color: layerColors[w.layer] || '#5bd3a7',
       });
     });
     for (const c of graph.callEdges) {
       edges.push({
         from: c.from,
         to: c.to,
-        color: c.certainty === 'confirmed' ? '#22d3ee' : '#ff5a3d',
+        color: c.certainty === 'confirmed' ? '#5bd3a7' : '#da7e62',
         dashed: c.certainty !== 'confirmed',
       });
     }
@@ -313,10 +313,10 @@ function buildExportSvg(
       nodes.push({
         id: st.id,
         label: st.name,
-        sub: `${st.referencedBy.length} operations`,
+        sub: `${st.referencedBy.length} operation${st.referencedBy.length === 1 ? '' : 's'}`,
         x: 760,
         y: 90 + idx * 110,
-        color: '#10b981',
+        color: '#5bd3a7',
       });
     });
     const fnSeen = new Set<string>();
@@ -332,13 +332,13 @@ function buildExportSvg(
           sub: includeSourceLinks ? `${fn.file}:${fn.line}` : fn.layer,
           x: 90,
           y: 90 + (fnRow++) * 95,
-          color: '#818cf8',
+          color: '#ead8c2',
         });
       }
       edges.push({
         from: de.from,
         to: de.to,
-        color: de.label === 'READ' ? '#10b981' : '#ff5a3d',
+        color: de.label === 'READ' ? '#5bd3a7' : '#da7e62',
       });
     }
   }
@@ -363,11 +363,11 @@ function buildExportSvg(
   const nodeSvg = nodes
     .map(
       (n) => `<g transform="translate(${n.x}, ${n.y})">
-        <rect width="210" height="64" rx="12" fill="#121a35" stroke="${n.color}" stroke-width="1.8" />
+        <rect width="210" height="64" rx="12" fill="#1c1712" stroke="${n.color}" stroke-width="1.8" />
         <text x="14" y="27" fill="#f8fafc" font-size="13" font-weight="700" font-family="system-ui, sans-serif">${escapeXml(
           n.label
         )}</text>
-        <text x="14" y="47" fill="#94a3b8" font-size="10.5" font-family="monospace">${escapeXml(
+        <text x="14" y="47" fill="#dec3a1" font-size="10.5" font-family="monospace">${escapeXml(
           n.sub.slice(0, 31)
         )}</text>
       </g>`
@@ -376,26 +376,26 @@ function buildExportSvg(
 
   const legendSvg = includeLegend
     ? `<g transform="translate(40, 566)">
-        <rect width="1020" height="36" rx="8" fill="#0e152b" stroke="#334155" />
-        <circle cx="24" cy="18" r="5" fill="#22d3ee" /><text x="36" y="22" fill="#cbd5e1" font-size="11" font-family="sans-serif">Presentation</text>
-        <circle cx="150" cy="18" r="5" fill="#818cf8" /><text x="162" y="22" fill="#cbd5e1" font-size="11" font-family="sans-serif">Business</text>
-        <circle cx="260" cy="18" r="5" fill="#10b981" /><text x="272" y="22" fill="#cbd5e1" font-size="11" font-family="sans-serif">Data / Read</text>
-        <circle cx="380" cy="18" r="5" fill="#f59e0b" /><text x="392" y="22" fill="#cbd5e1" font-size="11" font-family="sans-serif">External</text>
-        <circle cx="485" cy="18" r="5" fill="#ff5a3d" /><text x="497" y="22" fill="#cbd5e1" font-size="11" font-family="sans-serif">Write / Unresolved</text>
+        <rect width="1020" height="36" rx="8" fill="#14110e" stroke="#8a6231" />
+        <circle cx="24" cy="18" r="5" fill="#5bd3a7" /><text x="36" y="22" fill="#ead8c3" font-size="11" font-family="sans-serif">Presentation</text>
+        <circle cx="150" cy="18" r="5" fill="#ead8c2" /><text x="162" y="22" fill="#ead8c3" font-size="11" font-family="sans-serif">Business</text>
+        <circle cx="260" cy="18" r="5" fill="#31b786" /><text x="272" y="22" fill="#ead8c3" font-size="11" font-family="sans-serif">Data / Read</text>
+        <circle cx="380" cy="18" r="5" fill="#c99546" /><text x="392" y="22" fill="#ead8c3" font-size="11" font-family="sans-serif">External</text>
+        <circle cx="485" cy="18" r="5" fill="#da7e62" /><text x="497" y="22" fill="#ead8c3" font-size="11" font-family="sans-serif">Write / Unresolved</text>
       </g>`
     : '';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" style="width:100%;height:auto;display:block">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8" />
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#dec3a1" />
     </marker>
   </defs>
-  <rect width="1100" height="620" fill="#070a15" />
+  <rect width="1100" height="620" fill="#0f0d0a" />
   <text x="40" y="38" fill="#f8fafc" font-size="18" font-weight="700" font-family="system-ui, sans-serif">CODEMAP · ${escapeXml(
     graph.projectName
   )} (${viewKind.toUpperCase()})</text>
-  <text x="40" y="56" fill="#64748b" font-size="11" font-family="monospace">${graph.stats.moduleCount} modules · ${
+  <text x="40" y="56" fill="#c6965c" font-size="11" font-family="monospace">${graph.stats.moduleCount} modules · ${
     graph.stats.functionCount
   } functions · ${graph.stats.confirmedEdges} confirmed · ${graph.stats.unresolvedEdges} unresolved</text>
   ${edgeSvg}
@@ -428,13 +428,13 @@ function buildStandaloneInteractiveHtml(
 <meta charset="utf-8" />
 <title>CODEMAP Report — ${escapeXml(graph.projectName)}</title>
 <style>
-  body { background:#070a15; color:#f1f5f9; font-family:system-ui,sans-serif; margin:0; padding:32px; }
-  .card { background:#10172e; border:1px solid rgba(129,140,248,.25); border-radius:14px; padding:20px; margin-bottom:24px; }
+  body { background:#0f0d0a; color:#f1f5f9; font-family:system-ui,sans-serif; margin:0; padding:32px; }
+  .card { background:#171410; border:1px solid rgba(234, 216, 194, .25); border-radius:14px; padding:20px; margin-bottom:24px; }
   table { width:100%; border-collapse:collapse; font-size:13px; }
-  th, td { text-align:left; padding:10px; border-bottom:1px solid rgba(148,163,184,.15); }
-  th { color:#22d3ee; font-size:11px; text-transform:uppercase; }
-  code { color:#a5b4fc; }
-  input { background:#080c19; border:1px solid #334155; color:#fff; padding:8px 12px; border-radius:8px; width:280px; margin-bottom:12px; }
+  th, td { text-align:left; padding:10px; border-bottom:1px solid rgba(222, 195, 161, .15); }
+  th { color:#5bd3a7; font-size:11px; text-transform:uppercase; }
+  code { color:#ead8c3; }
+  input { background:#120f0c; border:1px solid #8a6231; color:#ffffff; padding:8px 12px; border-radius:8px; width:280px; margin-bottom:12px; }
 </style>
 </head>
 <body>
